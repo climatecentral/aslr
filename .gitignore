@@ -1,2 +1,5 @@
 # Ignore notebook extra files
 .ipynb_checkpoints/
+
+# ignore data files
+/input_data/*
