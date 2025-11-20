@@ -1,5 +1,7 @@
 # Ignore notebook extra files
 .ipynb_checkpoints/
+__pycache__/
 
 # ignore data files
 /input_data/*
+/analysis_data/*
