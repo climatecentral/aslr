@@ -2,6 +2,11 @@
 import xarray as xr
 import numpy as np
 
+# print utility
+def print_iteration(i,every_ith=100):
+    if (i % every_ith) == 0:
+        print(i)
+
 # Function to calculate weighted global mean
 def xr_global_mean_weighted(ds,lon='lon',lat='lat'):
 
@@ -28,3 +33,54 @@ def xr_convert_lon_to180(ds,lonkey='lon'):
 def xr_anomaly_slice(ds,dim_key='time',slice_in=slice(1991,2020)):
     ds_anom = ds - ds.sel({dim_key: slice_in}).mean(dim_key)
     return(ds_anom)
+
+# Function to calculate the weighted average along an array's index
+def nanaverage(a, axis=None, weights=None, returned=False):
+    """
+    Compute the weighted average along the specified axis, ignoring NaN values.
+    
+    Parameters:
+    - a : array_like
+        Data to compute the average of.
+    - axis : int, optional
+        Axis along which to compute the average. Default is to average over the flattened array.
+    - weights : array_like, optional
+        An array of weights associated with the values in `a`.
+    - returned : bool, optional
+        If True, the sum of weights is returned in addition to the average.
+        
+    Returns:
+    - weighted average : ndarray or scalar
+        The weighted average of the array elements.
+    - sum of weights : scalar, optional
+        Only returned if `returned` is True.
+    """
+    # Ensure the input is a numpy array
+    a = np.asarray(a)
+
+    # If weights are provided, ensure it is a numpy array and broadcastable to 'a'
+    if weights is not None:
+        weights = np.asarray(weights)
+        if weights.shape != a.shape:
+            raise ValueError("weights should have the same shape as a.")
+    
+    # Mask NaN values in the input array
+    mask = ~np.isnan(a)
+
+    # If no weights provided, perform a simple average, ignoring NaNs
+    if weights is None:
+        weights = np.ones_like(a)
+
+    # Apply the mask to both data and weights
+    masked_a = np.where(mask, a, 0)
+    masked_weights = np.where(mask, weights, 0)
+
+    # Compute the weighted average
+    weighted_avg = np.sum(masked_a * masked_weights, axis=axis) / np.sum(masked_weights, axis=axis)
+
+    if returned:
+        # Return the weighted average and the sum of weights
+        return weighted_avg, np.sum(masked_weights, axis=axis)
+    else:
+        # Return only the weighted average
+        return weighted_avg
