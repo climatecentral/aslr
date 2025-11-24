@@ -117,3 +117,17 @@ def list_load_files_by_extension(path=".", extension=".nc"):
     except PermissionError:
         print(f"Error: Permission denied to access the directory '{path}'.")
         return []
+    
+# function that checks to see whether a specific path exists locally
+# returns True or False boolean
+def path_exists_locally(path: str) -> bool:
+    """
+    Check if a directory path exists locally.
+
+    Parameters:
+        path (str): Path to the directory.
+
+    Returns:
+        bool: True if the directory exists, False otherwise.
+    """
+    return os.path.exists(path)
