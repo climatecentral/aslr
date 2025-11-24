@@ -1,6 +1,7 @@
 # import packages that are needed to run the modules
 import xarray as xr
 import numpy as np
+import os
 
 # print utility
 def print_iteration(i,every_ith=100):
@@ -90,3 +91,29 @@ def dt64_yrslice(lower_yr=1985,upper_yr=2015):
     slice_range=[str(int(lower_yr))+'-01-01',str(int(upper_yr))+'-12-31']
     sliceout=slice(slice_range[0],slice_range[1])
     return(sliceout)
+
+# Function to load all files in a directory by extension
+def list_load_files_by_extension(path=".", extension=".nc"):
+    """
+    Lists all files with a given extension in a specified directory.
+
+    Parameters:
+        path (str): The directory to search in. Defaults to the current directory (".").
+        extension (str): The file extension to filter by. Defaults to ".nc".
+
+    Returns:
+        list: A list of file names with the specified extension.
+    """
+    if not extension.startswith("."):
+        extension = f".{extension}"  # Ensure the extension starts with a dot.
+
+    try:
+        # List all files in the directory with the specified extension
+        files = [f for f in os.listdir(path) if f.endswith(extension) and os.path.isfile(os.path.join(path, f))]
+        return files
+    except FileNotFoundError:
+        print(f"Error: The directory '{path}' does not exist.")
+        return []
+    except PermissionError:
+        print(f"Error: Permission denied to access the directory '{path}'.")
+        return []
