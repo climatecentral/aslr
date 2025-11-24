@@ -84,3 +84,9 @@ def nanaverage(a, axis=None, weights=None, returned=False):
     else:
         # Return only the weighted average
         return weighted_avg
+    
+# Function to take a slice between two years with dt64 type
+def dt64_yrslice(lower_yr=1985,upper_yr=2015):
+    slice_range=[str(int(lower_yr))+'-01-01',str(int(upper_yr))+'-12-31']
+    sliceout=slice(slice_range[0],slice_range[1])
+    return(sliceout)
