@@ -42,6 +42,7 @@ Analysis output data files are available [@ZENODO, link forthcoming], and from [
 * [scipy](https://scipy.org/)
 * [random](https://docs.python.org/3/library/random.html)
 * [intake](https://intake.readthedocs.io/en/latest/)
+* [pandas](https://pandas.pydata.org/)
 
 Additional packages for visualization and validation include [matplotlib.pyplot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.html), [cartopy](https://scitools.org.uk/cartopy/docs/latest/), [statsmodels](https://www.statsmodels.org/stable/index.html), and [seaborn](https://seaborn.pydata.org/).
 
@@ -96,3 +97,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
