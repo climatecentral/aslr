@@ -4,29 +4,34 @@
 <img src="./figures/TotalASLR_map.pdf">
 </p> -->
 
-This repository is the Python code base for "Human-caused sea level rise drives 21st-century worldwide water level extremes" by Gilford et al. (forthcoming in 2026), current under review at *[Science Advances](https://www.science.org/journal/sciadv)*.
+This repository is the Python code base for "Human-caused sea level rise drives 21st-century worldwide water level extremes" by Gilford et al. (forthcoming in 2026), currently under review at *[Science Advances](https://www.science.org/journal/sciadv)*.
 
 Project abstract:
 
 > The rate and impacts of sea level rise vary considerably around the world, but the contribution of human-caused climate change to increases in local and regional flood risks has not yet been systematically explored. Because such information is critical to local decision making, legal proceedings, and loss and damage determinations, we quantify human-caused climate change's contributions to sea level rise at worldwide locations using budget-based and semi-empirical model methods. Results show human-caused sea level rise is quantifiable at 95% of 461 tide gauge sites, and is responsible for 69% (51–76%) of the observed daily extreme water level exceedances over 2000–2018. On average, human-caused sea level rise has caused a near-tripling in the number of days with attributable exceedances since the 1970s.
 
-If you have any questions, comments, or feedback on this work or code, please [contact Daniel](mailto:dgilford@climatecentral.org) or open an [Issue](https://github.com/climatecentral/aslr/issues) in the repository.
+If you have any questions, comments, or feedback on this work or code, please [contact Daniel Gilford](mailto:dgilford@climatecentral.org) or open an [Issue](https://github.com/climatecentral/aslr/issues) in the repository.
 
 ## Citation
 
 If you use any part of this work, please cite this repository, Gilford et al. (2026), and include a link.
 
->
+> 
 
 ## Data Availability
 
-* ERA5
-* Frederikse et al. (2020; F20)
-* CMIP6
-* GESLA
-* VLM from Hammond et al. (2021)
+* Observed Global Mean Temperatures---[HadCRUT5](https://www.metoffice.gov.uk/hadobs/hadcrut5/) (version _HadCRUT5.5.0.2.0_)
+* Simulated Global Mean Temperatures---[Google Cloud CMIP6 data](https://gallery.pangeo.io/repos/pangeo-gallery/cmip6/intake_ESM_example.html) (38 paired+unpaired model simulations)
+* Gridded Sea Level Budget---[Frederikse et al. (2020; F20)](https://www.nature.com/articles/s41586-020-2591-3)
+* Literature-derived Attributable Fractions based in part on:
+  * Antarctic Ice Sheet (AIS)---[SROCC Report, sections 3.3.1.6 and 4.2.2.5](https://www.ipcc.ch/srocc/)
+  * Greenland Ice Sheet (GrIS)---[Trusel et al. (2018)](https://www.nature.com/articles/s41586-018-0752-4)
+  * Mountain Glaciers---[Roe et al. (2021)](https://tc.copernicus.org/articles/15/1889/2021/)
+  * Global Mean Thermosteric/Thermal Expansion---[Marcos et al. (2014)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014GL059766), [Slangen et al. (2014)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014gl061356), and [Tokarska et al. (2019)](https://iopscience.iop.org/article/10.1088/1748-9326/ab23c1)
+* Tide Gauge Water Levels---[Global Extreme Sea Level Analysis (GESLA; version 3)](https://gesla787883612.wordpress.com/)
+* Vertical Land Motion--[Hammond et al. (2021)](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JB022355)
 
-Analysis output data files are available [@ZENODO, TBD], and from [the author](mailto:dgilford@climatecentral.org) upon reasonable request.
+Analysis output data files are available [@ZENODO, link forthcoming], and from [the author](mailto:dgilford@climatecentral.org) upon reasonable request.
 
 ## Getting Started
 
@@ -36,6 +41,7 @@ Analysis output data files are available [@ZENODO, TBD], and from [the author](m
 * [xarray](https://docs.xarray.dev/en/stable/)
 * [scipy](https://scipy.org/)
 * [random](https://docs.python.org/3/library/random.html)
+* [intake](https://intake.readthedocs.io/en/latest/)
 
 Additional packages for visualization and validation include [matplotlib.pyplot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.html), [cartopy](https://scitools.org.uk/cartopy/docs/latest/), [statsmodels](https://www.statsmodels.org/stable/index.html), and [seaborn](https://seaborn.pydata.org/).
 
@@ -70,9 +76,18 @@ Additional packages for visualization and validation include [matplotlib.pyplot]
 * **Daniel M. Gilford, PhD** - [GitHub](https://github.com/dgilford)
 
 ### Study CRediT (Contributor Roles Taxonomy)
-[forthcoming]
-**Daniel M. Gilford**:
-**Andrew Pershing**: 
+_Daniel M. Gilford (DMG), Yucheng Lin (YL), Kristina Dahl (KD), Andrew Pershing (AP), Robert E. Kopp (REK), Benjamin Strauss (BS)_
+* Conceptualization: BS, REK, DMG
+* Data Curation: DMG, YL
+* Formal Analysis: DMG, YL
+* Methodology: DMG, REK, YL, KD, BS
+* Investigation: DMG, YL, KD
+* Visualization: DMG, YL
+* Funding acquisition: BS, REK, AP
+* Project administration: BS, AP, REK
+* Software: DMG, YL
+* Supervision: BS, REK, KD, AP
+* Writing – original draft: DMG, YL, KD
 
 ## License
 
@@ -80,4 +95,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Acknowledgments
 
-forthcoming
+Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
