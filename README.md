@@ -20,7 +20,8 @@ If you use any part of this work, please cite this repository, Gilford et al. (2
 
 ## Data Availability
 
-* Observed Global Mean Temperatures---[HadCRUT5](https://www.metoffice.gov.uk/hadobs/hadcrut5/) (version _HadCRUT5.5.0.2.0_)
+* Observed Modern Global Mean Temperatures---[HadCRUT5](https://www.metoffice.gov.uk/hadobs/hadcrut5/) (version _HadCRUT5.5.0.2.0_)
+* Observed Common Era Global Mean Temperatures---[PAGES2k](https://www.nature.com/articles/sdata201788) made available [here](https://springernature.figshare.com/collections/A_global_multiproxy_database_for_temperature_reconstructions_of_the_Common_Era/3285353)
 * Simulated Global Mean Temperatures---[Google Cloud CMIP6 data](https://gallery.pangeo.io/repos/pangeo-gallery/cmip6/intake_ESM_example.html) (38 paired+unpaired model simulations)
 * Gridded Sea Level Budget---[Frederikse et al. (2020; F20)](https://www.nature.com/articles/s41586-020-2591-3)
 * Literature-derived Attributable Fractions based in part on:
@@ -29,7 +30,7 @@ If you use any part of this work, please cite this repository, Gilford et al. (2
   * Mountain Glaciers---[Roe et al. (2021)](https://tc.copernicus.org/articles/15/1889/2021/)
   * Global Mean Thermosteric/Thermal Expansion---[Marcos et al. (2014)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014GL059766), [Slangen et al. (2014)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014gl061356), and [Tokarska et al. (2019)](https://iopscience.iop.org/article/10.1088/1748-9326/ab23c1)
 * Tide Gauge Water Levels---[Global Extreme Sea Level Analysis (GESLA; version 3)](https://gesla787883612.wordpress.com/)
-* Vertical Land Motion--[Hammond et al. (2021)](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JB022355)
+* Vertical Land Motion---[Hammond et al. (2021)](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JB022355)
 
 Analysis output data files are available [@ZENODO, link forthcoming], and from [the author](mailto:dgilford@climatecentral.org) upon reasonable request.
 
@@ -97,4 +98,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
 
