@@ -2,6 +2,7 @@
 import xarray as xr
 import numpy as np
 import os
+from haversine import haversine
 
 # print utility
 def print_iteration(i,every_ith=100):
@@ -131,3 +132,38 @@ def path_exists_locally(path: str) -> bool:
         bool: True if the directory exists, False otherwise.
     """
     return os.path.exists(path)
+
+# Function to calculate the distance between two global locations
+# using the haversine formula
+def distance_between_locations(lon1,lat1,lon2,lat2):
+    
+    # lon/lat inputs need to be pandas dataframes
+    
+    # make sure that we have the right length input datasets
+    if (len(lon1)!=len(lat1)) or (len(lon2)!=len(lat2)):
+        error('Station lengths input to function are not internally consistent')
+    # if we have the right lengths, initialize
+    else:
+        nloc1,nloc2=len(lon1),len(lon2)
+        
+    # initialize the output array
+    distance=np.zeros((nloc1,nloc2),dtype='float')*np.nan
+    
+    # loop over each of the first location indices
+    for jj in range(nloc1):
+        
+        # get the geocoordinates for the jjth location
+        jjloc=(lat1.iloc[jj],lon1.iloc[jj])
+        
+         # loop over the second set of locations
+        for kk in range(nloc2):
+        
+            # get the geocoordinates for the kkth location
+            kkloc=(lat2.iloc[kk],lon2.iloc[kk])
+            
+            # calculate the distance between jj and kk, in kilometers
+            distance_km=haversine(jjloc, kkloc)
+            distance[jj,kk]=distance_km
+    
+    # go back to the above program level
+    return(distance)
