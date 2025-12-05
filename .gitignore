@@ -5,3 +5,6 @@ __pycache__/
 # ignore data files
 /input_data/*
 /analysis_data/*
+
+# ignore superfluous notebooks
+aggregate_sample_tidegauge_outputdata.ipynb
