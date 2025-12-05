@@ -2,9 +2,10 @@
 .ipynb_checkpoints/
 __pycache__/
 
-# ignore data files
+# ignore data and log files
 /input_data/*
 /analysis_data/*
+/logs/*
 
 # ignore superfluous notebooks
 aggregate_sample_tidegauge_outputdata.ipynb
