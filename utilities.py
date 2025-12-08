@@ -3,6 +3,8 @@ import xarray as xr
 import numpy as np
 import os
 from haversine import haversine
+from tqdm import tqdm
+from scipy.stats import halfnorm
 
 # print utility
 def print_iteration(i,every_ith=100):
@@ -167,3 +169,166 @@ def distance_between_locations(lon1,lat1,lon2,lat2):
     
     # go back to the above program level
     return(distance)
+
+# Vectorized function to calculate the distance using xarray
+# and the haversine formula
+def distance_between_locations_xarray(lon1, lat1, lon2, lat2):
+    """
+    Apply the haversine function over an xarray grid of lon1, lat1 and a single location (lon2, lat2).
+    Returns a grid of distances the same shape as lon1, lat1.
+    
+    Parameters:
+    - lon1, lat1: xarray DataArrays (longitude and latitude grids)
+    - lon2, lat2: Single longitude and latitude point (float)
+    - haversine: Custom haversine function that calculates distance between two points
+    """
+    
+    # Wrapper to apply haversine function element-wise
+    def haversine_vectorized(lat1, lon1):
+        return haversine((lat1, lon1), (lat2, lon2))
+    
+    # Apply the haversine function over the grid using apply_ufunc
+    distance = xr.apply_ufunc(
+        haversine_vectorized,   # The function to apply
+        lat1, lon1,             # Input variables (lat1 and lon1 grids)
+        vectorize=True,         # Enable vectorization
+        dask="parallelized",    # If you are working with Dask, enable parallelization
+        output_dtypes=[float]   # Specify output data type
+    )
+    
+    # Return the resulting distance grid as xarray DataArray
+    return distance
+
+# Function to interpolate data from a grid to Tide Gauge stations
+def calculate_location_from_grid(datin,stn_filename_list,tg_latlon,latd,lond,nearkm=78.,close_enough_km=0.1):
+    
+    # define the arrays we will populate
+    stn_weight_avg_out = np.zeros((len(stn_filename_list),),dtype='float')*np.nan
+    stn_weighted_out = np.zeros((len(stn_filename_list),),dtype='float')*np.nan
+    stn_nearest_out = np.zeros((len(stn_filename_list),),dtype='float')*np.nan
+    
+    # calculate the area-weighting
+    hwwm_sigma=(nearkm/2)/(2*np.sqrt(2*np.log(2))/2)
+    ydist=halfnorm(loc=0, scale=hwwm_sigma)
+
+    # loop over GESLA locations and find the weighted average of the nearby grid
+    for si,stnname in enumerate(stn_filename_list):
+
+        # find the subset slice of the grid that we need
+        stnlon = tg_latlon[stnname][1][0]
+        stnlat = tg_latlon[stnname][0][0]
+        lonslice = slice(stnlon - lond-0.001, stnlon + lond+0.001)
+        latslice = slice(stnlat - latd-0.001, stnlat + latd+0.001)
+
+        # slice out the station's nearby data
+        subset = datin.sel(lon=lonslice,lat=latslice)
+
+        # calculate the distances across the lat/lon slice
+        distances_subset =  distance_between_locations_xarray(
+                                              subset['lon'], subset['lat'],
+                                              stnlon, stnlat)
+
+        # if any values are within 0.1km, take that as the actual value
+        superclose_subset = xr.where(distances_subset <= close_enough_km,subset,np.nan,keep_attrs=True)
+        superclose_distances = xr.where(distances_subset <= close_enough_km,distances_subset,np.nan,keep_attrs=True)
+        if np.sum(~np.isnan(superclose_subset))>0:
+            weighted_avg = nanaverage(superclose_subset.values.ravel(),
+                                         weights=ydist.sf(superclose_distances.values.ravel()))
+            stn_weighted_out[si,] = weighted_avg
+            stn_nearest_out[si,]  = weighted_avg
+            # print('superclose ----------------------------')
+            continue
+        
+        # find the locations within XX km
+        withinkm_subset = xr.where(distances_subset <= nearkm,subset,np.nan)
+        withinkm_distances = xr.where(distances_subset <= nearkm,distances_subset,np.nan)
+
+        
+        # calculate the NaN ignoring weighted average within XX km
+        if np.sum(~np.isnan(withinkm_subset))>0:
+            weighted_avg = nanaverage(withinkm_subset.values.ravel(),
+                                         weights=ydist.sf(withinkm_distances.values.ravel()))
+            stn_weighted_out[si,] = weighted_avg
+            stn_nearest_out[si,] = subset.where(~np.isnan(withinkm_subset), drop=True).sel(lon = stnlon, lat = stnlat, method='nearest')
+            # print('withinXX ----------------------------')
+        
+        # if we aren't close, set to missing
+        else:
+            stn_weighted_out[si,] = np.nan
+            stn_nearest_out[si,] = np.nan
+            # print('else ----------------------------')
+
+    # store the results and return to the top level
+    final_values_out = stn_nearest_out
+    final_values_out[np.isnan(final_values_out)] = stn_weighted_out[np.isnan(final_values_out)]
+    
+    out = {}
+    out['final'] = final_values_out
+    out['nearest'] = stn_nearest_out
+    out['weighted'] = stn_weighted_out
+    return(out)
+
+# Function to apply regridding over all years over the SLR gridded data
+def apply_over_years(datin, stn_filename_list, tg_latlon, latd, lond, nearkm=78, close_enough_km=0.1,interp_style='final'):
+    """
+    Apply the original function over all years for each station and return results in an xarray dataset.
+    """
+
+    # Create lists to store the final output
+    station_indices = np.arange(len(stn_filename_list))
+    station_names = []
+    station_lats = []
+    station_lons = []
+    results_list = []
+
+    # Loop over each station in the list
+    for si, stnname in tqdm(enumerate(stn_filename_list)):
+        
+        print_iteration(si, every_ith=1000)
+
+        # Get the station latitude and longitude
+        stn_lat = tg_latlon[stnname][0][0]
+        stn_lon = tg_latlon[stnname][1][0]
+
+        # Store station metadata
+        station_names.append(stnname)
+        station_lats.append(stn_lat)
+        station_lons.append(stn_lon)
+
+        # Initialize an empty list to store results for this station across all years
+        station_results = []
+
+        # Loop over each time step (year) in the dataset
+        for year in datin.time:
+            # print(f"Processing year {year.values}...")
+
+            # Select the data for the current year
+            datin_year = datin.sel(time=year)
+
+            # Apply the original function to calculate results for this station and year
+            result = calculate_location_from_grid(datin_year, [stnname], tg_latlon, latd, lond, nearkm, close_enough_km)
+
+            # Append the result for this year
+            station_results.append(result[interp_style][0])
+
+        # Append the station results to the list
+        results_list.append(station_results)
+
+    # Convert lists to numpy arrays
+    results_array = np.array(results_list)
+
+    # Create an xarray dataset to hold the results
+    ds = xr.Dataset(
+        {
+            'results': (('station', 'time'), results_array),  # Main results array
+            'station_names': (('station'), np.array(station_names)),  # Station names
+            'station_latitudes': (('station'), np.array(station_lats)),  # Station latitudes
+            'station_longitudes': (('station'), np.array(station_lons))  # Station longitudes
+        },
+        coords={
+            'station': station_indices,  # Station index
+            'time': datin.time.values  # Time (years)
+        }
+    )
+
+    return(ds, results_array)
