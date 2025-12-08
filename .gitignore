@@ -7,5 +7,6 @@ __pycache__/
 /analysis_data/*
 /logs/*
 
-# ignore superfluous notebooks
+# ignore superfluous/support notebooks not in the data flow
 aggregate_sample_tidegauge_outputdata.ipynb
+check_outputs_stepbystep.ipynb
