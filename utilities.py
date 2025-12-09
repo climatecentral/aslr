@@ -331,7 +331,7 @@ def apply_over_years(datin, stn_filename_list, tg_latlon, latd, lond, nearkm=78,
         }
     )
 
-    return(ds, results_array)
+    return(ds)
 
 # Function to calculate increments in an array over time
 def get_ds_time_increments(ds,timekey='time'):
