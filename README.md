@@ -16,7 +16,7 @@ If you have any questions, comments, or feedback on this work or code, please [c
 
 If you use any part of this work, please cite this repository, Gilford et al. (2026), and include a link.
 
-> 
+> Gilford, D. M., Lin, Y., Dahl, K., Pershing, A., Kopp, R. E., & Strauss, B. Human-caused sea level rise drives 21st-century worldwide water level extremes. _Science Advances_, under review (_submitted 2025_).
 
 ## Data Availability
 
@@ -51,11 +51,26 @@ Additional packages for visualization and validation include [matplotlib.pyplot]
 
 ### Notebooks
 
-* **descriptions forthcoming**
+* **[00_cmip6_gmat.ipynb](./00_cmip6_gmat.ipynb)** — Loads and analyzes CMIP6 global mean temperature (GMT) time series used as forcing and context for the study
+* **[01_SEmodel_create_temperature_forcing.ipynb](./01_SEmodel_create_temperature_forcing.ipynb)** — Generates GMT-forcing time series and related inputs required by the semi-empirical model
+* **[02_SEmodel_run_analysis.ipynb](./02_SEmodel_run_analysis.ipynb)** — Runs the SE model across scenarios/ensembles and performs core analysis on outputs
+* **[03_reorganize_F20_data.ipynb](./03_reorganize_F20_data.ipynb)** — Reorganizes and standardizes the F20 dataset into the repository’s expected format for downstream processing
+* **[04_GESLAstations_qc_and_matchvlm.ipynb](./04_GESLAstations_qc_and_matchvlm.ipynb)** — Performs quality control on GESLA station records and matches station records with vertical land motion (VLM) data
+* **[05_literature_attributable_fractions.ipynb](./05_literature_attributable_fractions.ipynb)** — Gathers, computes, and outputs literature-based attributable fractions for sea-level changes and compares them to model results
+* **[06a_regrid_ASLR_to_GESLAstations.ipynb](./06a_regrid_ASLR_to_GESLAstations.ipynb)** — Regrids ASLR model outputs onto GESLA tide gauge station locations for direct comparison
+* **[06b_regrid_F20_to_GESLAstations.ipynb](./06b_regrid_F20_to_GESLAstations.ipynb)** — Regrids the F20 dataset onto GESLA tide gauge station locations for direct comparison
+* **[07a_regional_steric_analysis.ipynb](./07a_regional_steric_analysis.ipynb)** — Analyzes regional steric sea-level changes and their spatial patterns
+* **[07b_regional_steric_attribution.ipynb](./07b_regional_steric_attribution.ipynb)** — Attributes regional steric changes and outputs results
+* **[08_GESLA_trends_and_budget_closure.ipynb](./08_GESLA_trends_and_budget_closure.ipynb)** — Computes trends from GESLA data and assesses sea-level budget closure across tide gauge stations
+* **[09_SEmodel_apply_spatial_fingerprint.ipynb](./09_SEmodel_apply_spatial_fingerprint.ipynb)** — Applies spatial fingerprints from the SE model to station data to attribute the pattern of local changes
+* **[10_define_ewl_thresholds.ipynb](./10_define_ewl_thresholds.ipynb)** — Defines extreme water level (EWL) thresholds used to identify extreme events in the study
+* **[11_calculate_ewl_exceedances.ipynb](./11_calculate_ewl_exceedances.ipynb)** — Calculates exceedances of EWL thresholds at stations
+* **[12_plot_study_results.ipynb](./12_plot_study_results.ipynb)** — Produces the study’s figures and summary visualizations for results and publication
 
 ### Function Modules
 
-* **[utilities](./utilities.py)** - Set of utility functions used in the codebase
+* **[SE_model](./SE_model.py)** - Core Python implementation of the sea-level semi-empirical (SE) model used by the notebooks to simulate sea-level responses to GMT 
+* **[utilities](./utilities.py)** - SCollection of helper functions for data I/O, processing, regridding, and plotting used across the notebooks
 
 ### Figures:
 
@@ -98,5 +113,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
 
 
