@@ -70,22 +70,28 @@ Additional packages for visualization and validation include [matplotlib.pyplot]
 ### Function Modules
 
 * **[SE_model](./SE_model.py)** - Core Python implementation of the sea-level semi-empirical (SE) model used by the notebooks to simulate sea-level responses to GMT 
-* **[utilities](./utilities.py)** - SCollection of helper functions for data I/O, processing, regridding, and plotting used across the notebooks
+* **[utilities](./utilities.py)** - Collection of helper functions for data I/O, processing, regridding, and plotting used across the notebooks
 
 ### Figures:
 
 #### Main Text Figures:
+- **Fig. 1.** Worldwide maps showing (A) central-scenario budget-based attributable sea level rise since 1900 and (B) the fraction of total budgeted rise that is attributable at each gridded/tide-gauge location.
+- **Fig. 2.** Global maps showing the percentage contribution of each component (thermosteric, mountain glaciers, Greenland, Antarctic ice sheets, and regional steric residual) to total budget-based attributable sea level rise since 1900.
+- **Fig. 3.** Bar charts aggregating extreme water-level exceedances across tide gauges by year/decade, splitting counts and percentages into attributable versus non-attributable exceedances under budget-based and semi-empirical counterfactuals.
+- **Fig. 4.** Maps summarizing where human-caused sea level rise added EWL exceedance days in 2000–2018, what share of observed exceedances was attributable, and how attributable exceedances increased relative to 1970–1989.
 
-* **[Figure 1](./paper_figures/main/fig1.png)** - _forthcoming_
-* **[Figure 2](./paper_figures/main/fig2.pdf)** - _forthcoming_
-* **[Figure 3](./paper_figures/main/fig3.pdf)** - _forthcoming_
-* **[Figure 4](./paper_figures/main/fig2.pdf)** - _forthcoming_
-
-#### Supporting Figures:
-
-* **[Figure S7](./paper_figures/si/figS7.pdf)** - _forthcoming_
-* **[Figure S8](./paper_figures/si/figS8.pdf)** - _forthcoming_
-* **[Figure S9](./paper_figures/si/figS9.pdf)** - _forthcoming_
+#### Supplementary Figures:
+- **Fig. [S1](figures/Fig_S1.pdf).** Time series of global mean temperature anomalies showing the observed/reconstructed forcings and the Stable and CMIP6 natural-forcing counterfactuals used to drive semi-empirical sea-level simulations.
+- **Fig. [S2](figures/Fig_S2.pdf).** Semi-empirical model outputs of historical and counterfactual global mean sea level rise and their differences, quantifying attributable sea level rise distributions for Stable and CMIP6 scenarios.
+- **Fig. S3[A](figures/Fig_S3A.pdf)+[B](figures/Fig_S3B.pdf).** Global time series comparing budget-based and semi-empirical global mean sea level and ASLR across scenarios and show the component breakdown for the high budget-based ASLR case.
+- **Fig. S4.** At Charleston, SC, panels combine local ASLR components and totals with observed and attributable EWL exceedances (annual and decadal) under budget-based and semi-empirical counterfactuals.
+- **Fig. S5.** As in Fig. S4, but for _TBD_
+- **Fig. S6.** As in Fig. S4, but for Taranaki, New Zealand
+- **Fig. S7.** As in Fig. S4, but for Hong Kong
+- **Fig. S8.** As in Fig. S4, but for Sitka, Alaska
+- **Fig. [S9](figures/Fig_S9.pdf).** Probability density functions across GESLA stations comparing observed sea-level trends with budget trends and budget trends corrected for vertical land motion, over the satellite era.
+- **Fig. [S10](figures/Fig_S10.pdf).** Thermosteric attributable sea level rise since 1900 from low/central/high budget counterfactuals compared against the Liu et al. 2024 thermosteric attribution estimate.
+- **Fig. S11.** A global map showing the total change in the regional steric (ocean residual) sea-level term over 1957–2018.
 
 ## Authors
 
@@ -113,6 +119,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
 
 
 
