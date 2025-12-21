@@ -21,7 +21,7 @@ If you use any part of this work, please cite this repository, Gilford et al. (2
 ## Data Availability
 
 * Observed Modern Global Mean Temperatures---[HadCRUT5](https://www.metoffice.gov.uk/hadobs/hadcrut5/) (version _HadCRUT5.5.0.2.0_)
-* Observed Common Era Global Mean Temperatures---[PAGES2k](https://www.nature.com/articles/sdata201788) made available [here](https://springernature.figshare.com/collections/A_global_multiproxy_database_for_temperature_reconstructions_of_the_Common_Era/3285353)
+* Observed Common Era Global Mean Temperatures---[PAGES2k](https://www.nature.com/articles/sdata201788) (available [here](https://springernature.figshare.com/collections/A_global_multiproxy_database_for_temperature_reconstructions_of_the_Common_Era/3285353))
 * Simulated Global Mean Temperatures---[Google Cloud CMIP6 data](https://gallery.pangeo.io/repos/pangeo-gallery/cmip6/intake_ESM_example.html) (38 paired+unpaired model simulations)
 * Gridded Sea Level Budget---[Frederikse et al. (2020; F20)](https://www.nature.com/articles/s41586-020-2591-3)
 * Literature-derived Attributable Fractions based in part on:
@@ -38,12 +38,21 @@ Analysis output data files are available [@ZENODO, link forthcoming], and from [
 
 ### Key Analysis Code Dependencies
 
-* [numpy](https://numpy.org/doc/stable/index.html)
-* [xarray](https://docs.xarray.dev/en/stable/)
-* [scipy](https://scipy.org/)
-* [random](https://docs.python.org/3/library/random.html)
+* [cartopy](https://scitools.org.uk/cartopy/docs/latest/)
+* [haversine](https://pypi.org/project/haversine/)
 * [intake](https://intake.readthedocs.io/en/latest/)
+* [joblib](https://joblib.readthedocs.io/en/stable/)
+* [matplotlib](https://matplotlib.org/stable/)
+* [netCDF4](https://unidata.github.io/netcdf4-python/)
+* [numba](https://numba.pydata.org/)
+* [numpy](https://numpy.org/doc/stable/index.html)
 * [pandas](https://pandas.pydata.org/)
+* [PyEMD](https://pypi.org/project/PyEMD/)
+* [scipy](https://scipy.org/)
+* [seaborn](https://seaborn.pydata.org/)
+* [shapely](https://shapely.readthedocs.io/en/stable/)
+* [tqdm](https://tqdm.github.io/)
+* [xarray](https://docs.xarray.dev/en/stable/)
 
 Additional packages for visualization and validation include [matplotlib.pyplot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.html), [cartopy](https://scitools.org.uk/cartopy/docs/latest/), [statsmodels](https://www.statsmodels.org/stable/index.html), and [seaborn](https://seaborn.pydata.org/).
 
@@ -75,28 +84,28 @@ Additional packages for visualization and validation include [matplotlib.pyplot]
 ### Figures:
 
 #### Main Text Figures:
-- **Fig. 1.** Worldwide maps showing (A) central-scenario budget-based attributable sea level rise since 1900 and (B) the fraction of total budgeted rise that is attributable at each gridded/tide-gauge location.
-- **Fig. 2.** Global maps showing the percentage contribution of each component (thermosteric, mountain glaciers, Greenland, Antarctic ice sheets, and regional steric residual) to total budget-based attributable sea level rise since 1900.
-- **Fig. 3.** Bar charts aggregating extreme water-level exceedances across tide gauges by year/decade, splitting counts and percentages into attributable versus non-attributable exceedances under budget-based and semi-empirical counterfactuals.
-- **Fig. 4.** Maps summarizing where human-caused sea level rise added EWL exceedance days in 2000–2018, what share of observed exceedances was attributable, and how attributable exceedances increased relative to 1970–1989.
+- **Fig. 1[A](figures/Fig_1A.pdf)+[B](figures/Fig_1B.pdf).** Worldwide maps showing (A) central-scenario budget-based attributable sea level rise since 1900 and (B) the fraction of total budgeted rise that is attributable at each gridded/tide-gauge location.
+- **Fig. 2[A](figures/Fig_2A.pdf)+[B](figures/Fig_2B.pdf)+[C](figures/Fig_2C.pdf)+[D](figures/Fig_2D.pdf)+[E](figures/Fig_2E.pdf).** Global maps showing the percentage contribution of each component (thermosteric, mountain glaciers, Greenland, Antarctic ice sheets, and regional steric residual) to total budget-based attributable sea level rise since 1900.
+- **Fig. 3[A](figures/Fig_3A.pdf)+[B](figures/Fig_3B.pdf)+[C](figures/Fig_3C.pdf)+[D](figures/Fig_3D.pdf).** Bar charts aggregating extreme water-level exceedances across tide gauges by year/decade, splitting counts and percentages into attributable versus non-attributable exceedances under budget-based and semi-empirical counterfactuals.
+- **Fig. 4[A](figures/Fig_3A.pdf)+[B](figures/Fig_3B.pdf)+[C](figures/Fig_3C.pdf).** Maps summarizing where human-caused sea level rise added EWL exceedance days in 2000–2018, what share of observed exceedances was attributable, and how attributable exceedances increased relative to 1970–1989.
 
 #### Supplementary Figures:
 - **Fig. [S1](figures/Fig_S1.pdf).** Time series of global mean temperature anomalies showing the observed/reconstructed forcings and the Stable and CMIP6 natural-forcing counterfactuals used to drive semi-empirical sea-level simulations.
 - **Fig. [S2](figures/Fig_S2.pdf).** Semi-empirical model outputs of historical and counterfactual global mean sea level rise and their differences, quantifying attributable sea level rise distributions for Stable and CMIP6 scenarios.
 - **Fig. S3[A](figures/Fig_S3A.pdf)+[B](figures/Fig_S3B.pdf).** Global time series comparing budget-based and semi-empirical global mean sea level and ASLR across scenarios and show the component breakdown for the high budget-based ASLR case.
-- **Fig. S4.** At Charleston, SC, panels combine local ASLR components and totals with observed and attributable EWL exceedances (annual and decadal) under budget-based and semi-empirical counterfactuals.
-- **Fig. S5.** As in Fig. S4, but for _TBD_
-- **Fig. S6.** As in Fig. S4, but for Taranaki, New Zealand
-- **Fig. S7.** As in Fig. S4, but for Hong Kong
-- **Fig. S8.** As in Fig. S4, but for Sitka, Alaska
+- **Fig. S4[A](figures/Fig_S4A.pdf)+[B](figures/Fig_S4B.pdf)+[C](figures/Fig_S4C.pdf)+[D](figures/Fig_S4D.pdf)+[E](figures/Fig_S4E.pdf)+[E](figures/Fig_S4F.pdf).** At Charleston, SC, panels combine local ASLR components and totals with observed and attributable EWL exceedances (annual and decadal) under budget-based and semi-empirical counterfactuals.
+- **Fig. S5[A](figures/Fig_S5A.pdf)+[B](figures/Fig_S5B.pdf)+[C](figures/Fig_S5C.pdf)+[D](figures/Fig_S5D.pdf)+[E](figures/Fig_S5E.pdf)+[E](figures/Fig_S5F.pdf).** As in Fig. S4, but for Cape Town
+- **Fig. S6[A](figures/Fig_S6A.pdf)+[B](figures/Fig_S6B.pdf)+[C](figures/Fig_S6C.pdf)+[D](figures/Fig_S6D.pdf)+[E](figures/Fig_S6E.pdf)+[E](figures/Fig_S6F.pdf).** As in Fig. S4, but for Taranaki, New Zealand
+- **Fig. S7[A](figures/Fig_S7A.pdf)+[B](figures/Fig_S7B.pdf)+[C](figures/Fig_S7C.pdf)+[D](figures/Fig_S7D.pdf)+[E](figures/Fig_S7E.pdf)+[E](figures/Fig_S7F.pdf).** As in Fig. S4, but for Hong Kong
+- **Fig. S8[A](figures/Fig_S8A.pdf)+[B](figures/Fig_S8B.pdf)+[C](figures/Fig_S8C.pdf)+[D](figures/Fig_S8D.pdf)+[E](figures/Fig_S8E.pdf)+[E](figures/Fig_S8F.pdf).** As in Fig. S4, but for Sitka, Alaska
 - **Fig. [S9](figures/Fig_S9.pdf).** Probability density functions across GESLA stations comparing observed sea-level trends with budget trends and budget trends corrected for vertical land motion, over the satellite era.
 - **Fig. [S10](figures/Fig_S10.pdf).** Thermosteric attributable sea level rise since 1900 from low/central/high budget counterfactuals compared against the Liu et al. 2024 thermosteric attribution estimate.
-- **Fig. S11.** A global map showing the total change in the regional steric (ocean residual) sea-level term over 1957–2018.
+- **Fig. [S11](figures/Fig_S11.pdf).** A global map showing the total change in the regional steric (ocean residual) sea-level term over 1957–2018.
 
 ## Authors
 
 ### Code Development and Lead Author
-* **Daniel M. Gilford, PhD** - [GitHub](https://github.com/dgilford)
+* **Daniel M. Gilford, PhD** - [GitHub](https://github.com/dgilford), [Linktree](https://linktr.ee/dgilford)
 
 ### Study CRediT (Contributor Roles Taxonomy)
 _Daniel M. Gilford (DMG), Yucheng Lin (YL), Kristina Dahl (KD), Andrew Pershing (AP), Robert E. Kopp (REK), Benjamin Strauss (BS)_
@@ -119,6 +128,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
+
 
 
 
