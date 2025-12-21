@@ -38,21 +38,21 @@ Analysis output data files are available [@ZENODO, link forthcoming], and from [
 
 ### Key Analysis Code Dependencies
 
+* [cartopy](https://scitools.org.uk/cartopy/docs/latest/)
+* [haversine](https://pypi.org/project/haversine/)
+* [intake](https://intake.readthedocs.io/en/latest/)
+* [joblib](https://joblib.readthedocs.io/en/stable/)
 * [matplotlib](https://matplotlib.org/stable/)
-* [xarray](https://docs.xarray.dev/en/stable/)
+* [netCDF4](https://unidata.github.io/netcdf4-python/)
+* [numba](https://numba.pydata.org/)
 * [numpy](https://numpy.org/doc/stable/index.html)
 * [pandas](https://pandas.pydata.org/)
-* [cartopy](https://scitools.org.uk/cartopy/docs/latest/)
-* [scipy](https://scipy.org/)
-* [joblib](https://joblib.readthedocs.io/en/stable/)
-* [tqdm](https://tqdm.github.io/)
-* [haversine](https://pypi.org/project/haversine/)
-* [seaborn](https://seaborn.pydata.org/)
-* [intake](https://intake.readthedocs.io/en/latest/)
-* [shapely](https://shapely.readthedocs.io/en/stable/)
-* [netCDF4](https://unidata.github.io/netcdf4-python/)
 * [PyEMD](https://pypi.org/project/PyEMD/)
-* [numba](https://numba.pydata.org/)
+* [scipy](https://scipy.org/)
+* [seaborn](https://seaborn.pydata.org/)
+* [shapely](https://shapely.readthedocs.io/en/stable/)
+* [tqdm](https://tqdm.github.io/)
+* [xarray](https://docs.xarray.dev/en/stable/)
 
 Additional packages for visualization and validation include [matplotlib.pyplot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.html), [cartopy](https://scitools.org.uk/cartopy/docs/latest/), [statsmodels](https://www.statsmodels.org/stable/index.html), and [seaborn](https://seaborn.pydata.org/).
 
@@ -128,6 +128,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
 
 
 
