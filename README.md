@@ -1,8 +1,8 @@
 # Code supporting "Human-caused sea level rise drives 21st-century worldwide water level extremes" by Gilford et al. (2026, Science Advances)
 
-<!-- <p align="center">
-<img src="./figures/TotalASLR_map.pdf">
-</p> -->
+<p align="center">
+<img src="figures/Fig_1A_eg.png" alt="" width="720" height="480">
+</p>
 
 This repository is the Python code base for "Human-caused sea level rise drives 21st-century worldwide water level extremes" by Gilford et al. (forthcoming in 2026), currently under review at *[Science Advances](https://www.science.org/journal/sciadv)*.
 
@@ -128,6 +128,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
 
 
 
