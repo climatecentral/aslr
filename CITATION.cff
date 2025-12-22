@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "cc-aslr"
+version: "v1.0"
+date-released: "2025-12-21"
+doi: "10.5281/zenodo.15446540"
+license: "MIT"
+
+repository-code: "https://github.com/climatecentral/aslr"
+url: "https://github.com/climatecentral/aslr"
+
+authors:
+  - family-names: "Gilford"
+    given-names: "Daniel M."
+    orcid: "https://orcid.org/0000-0003-2422-0887"
+    affiliation: "Climate Central"
+  - family-names: "Lin"
+    given-names: "Yucheng"
+    affiliation: "Rutgers University"
+  - family-names: "Dahl"
+    given-names: "Kristina"
+    affiliation: "Climate Central"
+  - family-names: "Pershing"
+    given-names: "Andrew"
+    affiliation: "Climate Central"
+  - family-names: "Kopp"
+    given-names: "Robert E."
+    affiliation: "Rutgers University"
+  - family-names: "Strauss"
+    given-names: "Benjamin"
+    affiliation: "Climate Central"
+
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.18010949"
+    description: "Zenodo data archive DOI (associated dataset)"
+
+preferred-citation:
+  type: software
+  title: "cc-aslr"
+  doi: "10.5281/zenodo.15446540"
+  version: "v1.0"
+  year: 2025
+  authors:
+    - family-names: "Gilford"
+      given-names: "Daniel M."
+      orcid: "https://orcid.org/0000-0003-2422-0887"
+    - family-names: "Lin"
+      given-names: "Yucheng"
+    - family-names: "Dahl"
+      given-names: "Kristina"
+    - family-names: "Pershing"
+      given-names: "Andrew"
+    - family-names: "Kopp"
+      given-names: "Robert E."
+    - family-names: "Strauss"
+      given-names: "Benjamin"
