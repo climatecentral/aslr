@@ -8,7 +8,8 @@ This repository is the Python code base for "Human-caused sea level rise drives 
 
 Project abstract:
 
-> The rate and impacts of sea level rise vary considerably around the world, but the contribution of human-caused climate change to increases in local and regional flood risks has not yet been systematically explored. Because such information is critical to local decision making, legal proceedings, and loss and damage determinations, we quantify human-caused climate change's contributions to sea level rise at worldwide locations using budget-based and semi-empirical model methods. Results show human-caused sea level rise is quantifiable at 95% of 461 tide gauge sites, and is responsible for 69% (51–76%) of the observed daily extreme water level exceedances over 2000–2018. On average, human-caused sea level rise has caused a near-tripling in the number of days with attributable exceedances since the 1970s.
+> The rate and impacts of sea level rise vary considerably around the world, but the contribution of human-caused climate change to increases in local and regional flood risks has not yet been systematically explored. Because such information is critical to local decision making, legal proceedings, and loss and damage determinations, we quantify human-caused climate change's contributions to sea level rise at worldwide locations using budget-based and semi-empirical model methods. Results show human-caused sea level rise is quantifiable at 97% of 586 tide gauge sites, and is responsible for 58% (44-65%) of the observed daily extreme water level exceedances over 2000–2018. On average, human-caused sea level rise has caused a near-tripling in the number of days with attributable exceedances since the 1970s.
+
 
 If you have any questions, comments, or feedback on this work or code, please [contact Daniel Gilford](mailto:dgilford@climatecentral.org) or open an [Issue](https://github.com/climatecentral/aslr/issues) in the repository.
 
@@ -128,6 +129,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
 
 
 
