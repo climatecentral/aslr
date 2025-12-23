@@ -7,7 +7,8 @@ __pycache__/
 /analysis_data/*
 /logs/*
 
-# ignore superfluous/support notebooks not in the data flow
+# ignore superfluous/support notebooks not in the main data flow
 aggregate_sample_tidegauge_outputdata.ipynb
 check_outputs_stepbystep.ipynb
 review_dependencies.ipynb
+investigate_AIS_sensitivity.ipynb
