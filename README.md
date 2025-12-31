@@ -19,6 +19,9 @@ If you use any part of this work, please cite this repository, Gilford et al. (2
 
 > Gilford, D. M., Lin, Y., Dahl, K., Pershing, A., Kopp, R. E., & Strauss, B. Human-caused sea level rise drives 21st-century worldwide water level extremes. _Science Advances_, under review (_submitted 2025_).
 
+The latest software release is available at:
+[![DOI](https://zenodo.org/badge/1100148354.svg)](https://zenodo.org/badge/latestdoi/1100148354)
+
 ## Data Availability
 
 * Observed Modern Global Mean Temperatures---[HadCRUT5](https://www.metoffice.gov.uk/hadobs/hadcrut5/) (version _HadCRUT5.5.0.2.0_)
@@ -33,7 +36,7 @@ If you use any part of this work, please cite this repository, Gilford et al. (2
 * Tide Gauge Water Levels---[Global Extreme Sea Level Analysis (GESLA; version 3)](https://gesla787883612.wordpress.com/)
 * Vertical Land Motion---[Hammond et al. (2021)](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JB022355)
 
-Analysis output data files are available [@ZENODO, link forthcoming], and from [the author](mailto:dgilford@climatecentral.org) upon reasonable request.
+Analysis output data files are available at [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.15446540-blue)](https://doi.org/10.5281/zenodo.15446540), and from [the author](mailto:dgilford@climatecentral.org) upon reasonable request.
 
 ## Getting Started
 
@@ -129,6 +132,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
+
 
 
 
