@@ -12,3 +12,6 @@ aggregate_sample_tidegauge_outputdata.ipynb
 check_outputs_stepbystep.ipynb
 review_dependencies.ipynb
 investigate_AIS_sensitivity.ipynb
+
+# ignore extra figures
+*.png

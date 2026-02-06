@@ -1,0 +1,10 @@
+Hi Science (cc @Kristy Dahl), Sea Level (cc @Dan Rizza, @Kelly), and Tech folks (@Richard Kim, @lukasz) — I’m sharing a short internal report on the **2019–2025 ASLR extension** work (`2025_extension`) that extends our **station-level annual cumulative total ASLR** curves (GESLA, through 2018) out to **2025** for use in internal/online tools.
+
+Context: we don’t have post-2018 attribution inputs in the current workflow, so this is a **transparent statistical extension**: per-station **OLS linear fit over 2000–2018** extrapolated to 2019–2025, plus an explicit extension uncertainty term (`sigma_ext`, OLS prediction-interval 1σ). We also apply a practical **quantile widening** step for 2019–2025 to reflect both the existing budget/forcing spread and the extension uncertainty. Validation is via hindcasts within 2000–2018 (authoritative 519-station set).
+
+I’d really appreciate your eyes on a few targeted method questions at the end of the report:
+- Science: whether `sigma_ext` is a defensible uncertainty representation for 2019–2025, and whether “linear as default” holds up under alternative hindcast designs (rolling-origin / split sensitivity).
+- Sea Level: whether assuming post-2018 behavior continues the 2000–2018 station trend is acceptable for this operational extension, and if a nonstationary alternative should be considered for a defined subset.
+- Tech: no action needed right now—focus is on method sign-off; operational integration details will be handled during the main-branch merge.
+
+Thanks in advance — would love feedback before we integrate this into the main pipeline.
