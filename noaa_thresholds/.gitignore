@@ -1,0 +1,24 @@
+# Analysis repo: track source (scripts, notebooks, docs, reference tables)
+# but never commit generated data/artifacts. Everything here is regenerable
+# by the pipeline (see Makefile / NOAA_STND_EXCEEDANCE_PIPELINE.md).
+
+# Derived data products and QC artifacts
+analysis_data/
+
+# Generated figures
+figures/
+*.png
+
+# Run logs
+logs/
+runs/
+*.log
+
+# Generated reports (source of record is the .md)
+*.pdf
+*.bak-*
+
+# Scratch / context dumps
+from_Dan.txt
+slack_context.txt
+slack_message_*.txt
