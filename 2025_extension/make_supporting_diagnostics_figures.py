@@ -11,14 +11,19 @@ import matplotlib.pyplot as plt
 import numpy as np
 import xarray as xr
 
-from aslr_extension import FitWindow, backtest_linear_prediction_interval
-from aslr_extension import backtest_polyfit_station_metrics, backtest_weighted_linear_station_metrics
-from aslr_extension import linear_fit_prediction_interval_sigma
-from make_station_quantile_inflation_plots import load_authoritative_station_ids
-
-
-Z_Q83 = 0.9541652531461944  # norm.ppf(0.83)
-Q_LOW, Q_MED, Q_HIGH = 0.17, 0.5, 0.83
+from aslr_extension import (
+    FitWindow,
+    Q_HIGH,
+    Q_LOW,
+    Q_MED,
+    Z_Q83,
+    backtest_linear_prediction_interval,
+    backtest_polyfit_station_metrics,
+    backtest_weighted_linear_station_metrics,
+    linear_fit_prediction_interval_sigma,
+    load_authoritative_station_ids,
+    ordered_baseline_quantiles,
+)
 
 
 def _load_series(*, ds: xr.Dataset, scenario: str) -> tuple[xr.DataArray, xr.DataArray]:
@@ -118,13 +123,10 @@ def main() -> None:
     ext_years = np.arange(2019, 2026, dtype=int)
 
     # sigma_budget from the q0.17/q0.83 envelope around q0.5 (per year, per station)
-    q50 = y_ext.sel(quantile=Q_MED)
-    q17_raw = y_ext.sel(quantile=Q_LOW)
-    q83_raw = y_ext.sel(quantile=Q_HIGH)
-    # The upstream product can have reversed numeric ordering for q0.17/q0.83.
-    # Define an ordered envelope before computing sigma-like spreads.
-    q_hi = xr.where(q83_raw >= q17_raw, q83_raw, q17_raw)
-    q_lo = xr.where(q83_raw >= q17_raw, q17_raw, q83_raw)
+    y_base = ordered_baseline_quantiles(y_ext)
+    q50 = y_base.sel(quantile=Q_MED)
+    q_hi = y_base.sel(quantile=Q_HIGH)
+    q_lo = y_base.sel(quantile=Q_LOW)
 
     sigma_budget_hi = ((q_hi - q50) / Z_Q83).clip(min=0)
     sigma_budget_lo = ((q50 - q_lo) / Z_Q83).clip(min=0)

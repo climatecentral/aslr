@@ -7,19 +7,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import xarray as xr
 
-from aslr_extension import rolling_origin_backtest_linear_prediction_interval
-from aslr_extension import summarize_backtest_z_long
-
-
-def _load_authoritative_station_ids(*, repo_root: Path) -> np.ndarray:
-    closure_path = repo_root / "../analysis_data" / "GESLA_BudgetClosure.pkl"
-    dead_path = repo_root / "../analysis_data" / "DeadIDs.pkl"
-    import pickle
-
-    closure = pickle.load(open(closure_path, "rb"))
-    combined = np.asarray(closure["combinedclosed_valid_i"], dtype=int).reshape(-1)
-    dead = np.asarray(pickle.load(open(dead_path, "rb")), dtype=int).reshape(-1)
-    return np.asarray(sorted(set(combined.tolist()) - set(dead.tolist())), dtype=int)
+from aslr_extension import (
+    load_authoritative_station_ids,
+    rolling_origin_backtest_linear_prediction_interval,
+    summarize_backtest_z_long,
+)
 
 
 def _parse_args() -> argparse.Namespace:
@@ -70,7 +62,7 @@ def main() -> None:
         da = da.sel(quantile=args.quantile)
 
     # Match report convention: authoritative 519-station set.
-    authoritative = _load_authoritative_station_ids(repo_root=Path("."))
+    authoritative = load_authoritative_station_ids(repo_root=Path(".."))
     if "station" in da.dims:
         authoritative_in_da = np.intersect1d(authoritative, da["station"].values)
         da = da.sel(station=authoritative_in_da)

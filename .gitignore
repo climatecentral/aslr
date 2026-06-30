@@ -15,3 +15,5 @@ investigate_AIS_sensitivity.ipynb
 
 # ignore extra figures
 *.png
+auxiliary/.ai/
+.ai/

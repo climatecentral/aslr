@@ -10,79 +10,22 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pickle
 import xarray as xr
 
-from aslr_extension import FitWindow, linear_fit_prediction_interval_sigma
+from aslr_extension import (
+    FitWindow,
+    Q_HIGH,
+    Q_LOW,
+    Q_MED,
+    Z_Q83,
+    compute_inflated_quantiles,
+    linear_fit_prediction_interval_sigma,
+    load_authoritative_station_ids,
+    ordered_baseline_quantiles,
+)
 
 
-Z_Q83 = 0.9541652531461944  # norm.ppf(0.83)
-Q_LOW, Q_MED, Q_HIGH = 0.17, 0.5, 0.83
 FIT_WINDOW = FitWindow(2000, 2018)
-
-
-def load_authoritative_station_ids(*, repo_root: Path) -> np.ndarray:
-    """
-    Return authoritative station IDs for plotting.
-
-    Context:
-    - Base QC overlap set is `combinedclosed_valid_i` (586 stations).
-    - Remove `DeadIDs` (67 stations) -> 519 authoritative stations.
-    """
-    closure_path = repo_root / "analysis_data" / "GESLA_BudgetClosure.pkl"
-    dead_path = repo_root / "analysis_data" / "DeadIDs.pkl"
-
-    closure = pickle.load(open(closure_path, "rb"))
-    combined = np.asarray(closure["combinedclosed_valid_i"], dtype=int).reshape(-1)
-    dead = np.asarray(pickle.load(open(dead_path, "rb")), dtype=int).reshape(-1)
-
-    authoritative = np.asarray(sorted(set(combined.tolist()) - set(dead.tolist())), dtype=int)
-    return authoritative
-
-
-def _ordered_baseline_quantiles(y_ext: xr.DataArray) -> xr.DataArray:
-    """
-    Ensure q=0.17 is the lower envelope and q=0.83 the upper envelope (per station/time).
-
-    The underlying dataset sometimes has reversed quantile ordering numerically; this
-    baseline ordering avoids q17/q83 crossovers at the 2018->2019 boundary.
-    """
-    q50 = y_ext.sel(quantile=Q_MED)
-    q_lo = y_ext.sel(quantile=Q_LOW)
-    q_hi = y_ext.sel(quantile=Q_HIGH)
-
-    q_upper = xr.where(q_hi >= q_lo, q_hi, q_lo)
-    q_lower = xr.where(q_hi >= q_lo, q_lo, q_hi)
-
-    y_base = y_ext.copy(deep=True)
-    y_base.loc[dict(quantile=Q_LOW)] = q_lower
-    y_base.loc[dict(quantile=Q_HIGH)] = q_upper
-    _ = q50  # document intent: we order relative to q50
-    return y_base
-
-
-def _compute_inflated_quantiles(
-    *,
-    y_base: xr.DataArray,
-    sigma_ext_q50: xr.DataArray,
-    ext_years: np.ndarray,
-) -> tuple[xr.DataArray, xr.DataArray]:
-    """
-    Compute inflated q17 and q83 for extension years only.
-    """
-    q50 = y_base.sel(quantile=Q_MED)
-    q17 = y_base.sel(quantile=Q_LOW)
-    q83 = y_base.sel(quantile=Q_HIGH)
-
-    sigma_budget_hi = ((q83 - q50) / Z_Q83).clip(min=0)
-    sigma_budget_lo = ((q50 - q17) / Z_Q83).clip(min=0)
-
-    sigma_total_hi = np.sqrt(sigma_budget_hi**2 + sigma_ext_q50**2)
-    sigma_total_lo = np.sqrt(sigma_budget_lo**2 + sigma_ext_q50**2)
-
-    q83_new = (q50 + Z_Q83 * sigma_total_hi).sel(time=ext_years)
-    q17_new = (q50 - Z_Q83 * sigma_total_lo).sel(time=ext_years)
-    return q17_new, q83_new
 
 
 def plot_station(
@@ -96,7 +39,7 @@ def plot_station(
     out_path: Path,
 ) -> bool:
     y_ext = ds["total_aslr_extended_mean"].sel(scenario=scenario)
-    y_base = _ordered_baseline_quantiles(y_ext)
+    y_base = ordered_baseline_quantiles(y_ext)
 
     ext_years = np.arange(ext_start, ext_end + 1, dtype=int)
     sigma_ext_q50 = linear_fit_prediction_interval_sigma(
@@ -112,7 +55,7 @@ def plot_station(
     if not np.isfinite(base.sel(quantile=Q_MED)).any():
         return False
 
-    q17_new, q83_new = _compute_inflated_quantiles(
+    q17_new, q83_new = compute_inflated_quantiles(
         y_base=y_base.sel(station=int(station_id)),
         sigma_ext_q50=sigma_station,
         ext_years=ext_years,
