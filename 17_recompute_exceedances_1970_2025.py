@@ -23,8 +23,8 @@ Output:
   analysis_data/exceedances_1950_2025_central.nc
     observed_counts(station, time), counterfactual_counts(station, time),
     attributable_counts(station, time), valid_days(station, time),
-    threshold_value_m(station),
-    observed_trend_mm_1950_2024(station), observed_trend_mm_1970_2024(station),
+    threshold_value_m(station), earliest_full_year(station), reference_year(station),
+    observed_trend_mm_per_yr(station), total_observed_mm(station),
     + station metadata + deliverable/country labels.
 """
 from __future__ import annotations
@@ -40,11 +40,11 @@ ANALYSIS = REPO / "analysis_data"
 G4_DIR = REPO / "gesla4" / "input_data" / "GESLA4"
 OUT = ANALYSIS / "exceedances_1950_2025_central.nc"
 
-YEAR0, YEAR1 = 1950, 2025
-TREND_WINDOWS = [(1950, 2024), (1970, 2024)]  # dual-baseline integrated observed trends
+YEAR0, YEAR1 = 1950, 2025      # exceedance-count computation window
+ASLR_END = 2026                # ASLR series end (model-extrapolated); trend/totals run through here
+ASLR_FLOOR = 1900              # ASLR series start; reference year cannot precede it (clamp)
 MONTH_MIN_DAYS = 15            # NOAA/PSMSL: a monthly mean needs >= 15 valid days
 YEAR_MIN_MONTHS = 12           # seasonal guard: require all 12 monthly means for an annual mean
-MIN_TREND_YEARS = 30           # min valid annual means in-window to fit a trend (climate-standard)
 CLIM = (2002, 2018)            # frozen 2-sigma climatology window
 
 # NOTE on the 18.61-yr nodal tide: we deliberately do NOT subtract a prescribed equilibrium
@@ -100,21 +100,20 @@ def annual_means(sl: pd.Series) -> pd.Series:
     return ann[nmonths >= YEAR_MIN_MONTHS]
 
 
-def integrated_trend_mm(ann: pd.Series, y0: int, y1: int) -> float:
-    """Integrated observed SLR (mm) over [y0, y1]: OLS slope (mm/yr) x span of years used.
+def full_record_trend(ann: pd.Series):
+    """(earliest_full_year, slope_mm_per_yr) from OLS over ALL seasonally-complete years.
 
-    Following NOAA practice (integrated linear trend) and point-7 guidance, the span is the
-    ACTUAL first-to-last year with data inside the window, not the nominal window width -- so
-    short/late-starting records are not extrapolated backward. Returns NaN unless
-    >= MIN_TREND_YEARS annual means fall in-window. (No nodal subtraction -- see note above.)
+    Per the approved closure (Dan Rizza): the observed trend uses the full record, as far back
+    as the data allow (not necessarily contiguous). Validity is already gated upstream by the
+    >= 19-yr (one nodal cycle) 1993-2020 guard, so no separate minimum is applied here.
+    (No nodal subtraction -- see note above.)
     """
-    a = ann[(ann.index >= y0) & (ann.index <= y1)]
-    a = a[np.isfinite(a.to_numpy())]
-    if len(a) < MIN_TREND_YEARS:
-        return np.nan
+    a = ann[np.isfinite(ann.to_numpy())]
+    if len(a) < 2:
+        return np.nan, np.nan
     yrs = a.index.to_numpy().astype(float)
     slope = np.polyfit(yrs, a.to_numpy() * 1000.0, 1)[0]   # mm/yr
-    return float(slope * (yrs.max() - yrs.min()))          # mm over the fitted span
+    return int(yrs.min()), float(slope)
 
 
 def counts_per_year(dmax: pd.Series, threshold: float, years: np.ndarray):
@@ -142,7 +141,10 @@ def main() -> int:
     CF = np.full((n, len(years)), np.nan)
     VAL = np.full((n, len(years)), np.nan)
     THR = np.full(n, np.nan)
-    OBST = np.full((n, len(TREND_WINDOWS)), np.nan)  # integrated observed gauge trend (mm) per window
+    EFY = np.full(n, np.nan)      # earliest seasonally-complete year on record
+    REF = np.full(n, np.nan)      # reference year for totals = max(EFY, ASLR_FLOOR)
+    SLOPE = np.full(n, np.nan)    # full-record observed OLS slope (mm/yr)
+    TOTOBS = np.full(n, np.nan)   # total observed SLR (mm) over [REF, ASLR_END] = slope x (ASLR_END - REF)
 
     aslr_all = central.sel(time=years)  # (station, time) mm
 
@@ -157,7 +159,9 @@ def main() -> int:
         if dmax.empty:
             return k, None
         ann = annual_means(sl)
-        obst = [integrated_trend_mm(ann, y0, y1) for (y0, y1) in TREND_WINDOWS]
+        efy, slope = full_record_trend(ann)
+        ref = max(efy, ASLR_FLOOR) if np.isfinite(efy) else np.nan
+        tot_obs = slope * (ASLR_END - ref) if np.isfinite(slope) and np.isfinite(ref) else np.nan
         if row["deliverable"] == "US_NWS_minor":
             thr = float(row["threshold_value_m"])
         elif TWO_SIGMA_FROM_V4:
@@ -173,7 +177,7 @@ def main() -> int:
         offset_m = np.array([aslr_by_year.get(y, np.nan) for y in dmax_years]) / 1000.0
         dmax_cf = pd.Series(dmax.to_numpy() - offset_m, index=dmax.index).dropna()
         ecf, _ = counts_per_year(dmax_cf, thr, years)
-        return k, (thr, e, v, ecf, obst)
+        return k, (thr, e, v, ecf, efy, ref, slope, tot_obs)
 
     from joblib import Parallel, delayed
     results = Parallel(n_jobs=8, verbose=5)(
@@ -182,9 +186,9 @@ def main() -> int:
     for k, res in results:
         if res is None:
             continue
-        thr, e, v, ecf, obst = res
+        thr, e, v, ecf, efy, ref, slope, tot_obs = res
         THR[k], OBS[k], VAL[k], CF[k] = thr, e, v, ecf
-        OBST[k, :] = obst
+        EFY[k], REF[k], SLOPE[k], TOTOBS[k] = efy, ref, slope, tot_obs
 
     obs = xr.DataArray(OBS, dims=["station", "time"], coords={"station": man["v3_index"].values, "time": years})
     cf = xr.DataArray(CF, dims=["station", "time"], coords={"station": man["v3_index"].values, "time": years})
@@ -195,9 +199,11 @@ def main() -> int:
         "valid_days": xr.DataArray(VAL, dims=["station", "time"], coords={"station": man["v3_index"].values, "time": years}),
         "threshold_value_m": xr.DataArray(THR, dims=["station"], coords={"station": man["v3_index"].values}),
     })
-    for w, (y0, y1) in enumerate(TREND_WINDOWS):
-        ds[f"observed_trend_mm_{y0}_{y1}"] = xr.DataArray(
-            OBST[:, w], dims=["station"], coords={"station": man["v3_index"].values})
+    stn = {"station": man["v3_index"].values}
+    ds["earliest_full_year"] = xr.DataArray(EFY, dims=["station"], coords=stn)
+    ds["reference_year"] = xr.DataArray(REF, dims=["station"], coords=stn)
+    ds["observed_trend_mm_per_yr"] = xr.DataArray(SLOPE, dims=["station"], coords=stn)
+    ds["total_observed_mm"] = xr.DataArray(TOTOBS, dims=["station"], coords=stn)
     for col in ["filename", "site_name", "country", "latitude", "longitude",
                 "deliverable", "threshold_type", "v4_end_year"]:
         ds[col] = xr.DataArray(man[col].values, dims=["station"], coords={"station": man["v3_index"].values})
@@ -205,22 +211,20 @@ def main() -> int:
         window=f"{YEAR0}-{YEAR1}", estimate="central (MID, q0.5)",
         two_sigma_source="v4 2002-2018 climatology" if TWO_SIGMA_FROM_V4 else "v3 EWL_thresholds.pkl",
         counterfactual="observed sea level minus central attributable ASLR (nb15)",
-        observed_trend=("integrated OLS gauge trend (mm) on seasonally-guarded annual means "
-                        f"(month >= {MONTH_MIN_DAYS} days, year >= {YEAR_MIN_MONTHS} months); "
-                        f"slope x actual fitted span; >= {MIN_TREND_YEARS} in-window annual "
-                        "means required; no nodal subtraction (unsupported per-gauge); "
-                        "windows 1950-2024 and 1970-2024"),
+        observed_trend=("full-record OLS slope on seasonally-guarded annual means "
+                        f"(month >= {MONTH_MIN_DAYS} days, year = {YEAR_MIN_MONTHS} months); "
+                        f"total_observed_mm = slope x ({ASLR_END} - reference_year), "
+                        f"reference_year = max(earliest full year, {ASLR_FLOOR}); "
+                        "no nodal subtraction (unsupported per-gauge)"),
         created_by="17_recompute_exceedances_1970_2025.py",
     )
 
     got = int(np.isfinite(THR).sum())
     print(f"[write] {OUT.name}: {got}/{n} gauges with counts; time {YEAR0}-{YEAR1}")
     is_us = (man["deliverable"].values.astype(str) == "US_NWS_minor")
-    for w, (y0, y1) in enumerate(TREND_WINDOWS):
-        col = OBST[:, w]
-        print(f"  observed trend {y0}-{y1}: {int(np.isfinite(col).sum())}/{n} gauges "
-              f"({int(np.isfinite(col[is_us]).sum())}/{int(is_us.sum())} US) "
-              f"[>= {MIN_TREND_YEARS} annual means]")
+    print(f"  full-record observed trend: {int(np.isfinite(TOTOBS).sum())}/{n} gauges "
+          f"({int(np.isfinite(TOTOBS[is_us]).sum())}/{int(is_us.sum())} US); "
+          f"reference years {int(np.nanmin(REF))}-{int(np.nanmax(REF))}")
     ds.to_netcdf(OUT)
     return 0
 

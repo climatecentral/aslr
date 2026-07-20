@@ -11,16 +11,19 @@ Two products (central estimate only; quantile=0.5, scenario='central'):
   non-U.S.: 2-sigma extreme-water-level days  -> deliverable_nonUS_2sigma_days_1950_2024.csv
             (retained for posterity / international extension)
 
+Per-station window (approved closure, D. Rizza): each station has a reference_year =
+max(earliest seasonally-complete year, 1900). The two total_* columns are defined over
+[reference_year, 2026] -- the same window for observed and attributable, so they compare.
+
 Units: ALL sea-level quantities in millimetres.
-  - ASLR_[YYYY]                        : central attributable SLR, mm relative to 1900, 1950-2026
-  - MINOR/2SIGMA threshold             : mm (Station Datum for US NWS; local datum for 2-sigma)
-  - total_attributable_mm_{1950,1970}_2024 : ASLR_2024 - ASLR_{1950,1970} (mm)
-  - total_observed_mm_{1950,1970}_2024     : integrated seasonally-guarded OLS gauge trend (mm, nb17)
+  - ASLR_[YYYY]           : central attributable SLR, mm relative to 1900, 1950-2026
+  - MINOR/2SIGMA threshold: mm (Station Datum for US NWS; local datum for 2-sigma)
+  - reference_year        : start year (19XX) of the per-station total window
+  - total_attributable_mm : ASLR_2026 - ASLR_reference_year (mm)
+  - total_observed_mm     : full-record OLS slope x (2026 - reference_year) (mm, nb17)
 
-Both baseline windows (1950- and 1970-onward) are shipped for the two total_* columns so
-downstream can pick either; per-year ASLR_/exceedance columns span 1950-2024 (1970-onward is a slice).
-
-Exceedance columns (integer flood-day counts, 1950-2024):
+Exceedance columns (integer flood-day counts, per year, reported since each station's earliest
+full year through 2024; earlier years NaN):
   observed_exceed_<LEVEL>_[YYYY]     : days/yr the daily-max level exceeds the threshold
   attributable_exceed_<LEVEL>_[YYYY] : observed - counterfactual (counterfactual not shipped)
 where <LEVEL> = MINOR (US) or 2SIGMA (non-US).
@@ -70,6 +73,14 @@ def build_table(ds: xr.Dataset, aslr: xr.DataArray, meta: pd.DataFrame,
         except (KeyError, IndexError):
             operator, site_code = "", ""
 
+        # Per-station window (approved closure): reference_year = max(earliest full year, 1900).
+        # Totals run [reference_year, 2026] for both observed and attributable; exceedances start
+        # at the earliest full year (earlier partial/absent years left NaN).
+        efy = sub["earliest_full_year"].values[j]
+        ref = sub["reference_year"].values[j]
+        ref_i = int(ref) if np.isfinite(ref) else None
+        total_attr = (aslr_by_year[ASLR_Y1] - float(a.sel(time=ref_i))) if ref_i is not None else np.nan
+
         rec = {
             "station": s,
             "station_name": str(sub["site_name"].values[j]),
@@ -78,10 +89,9 @@ def build_table(ds: xr.Dataset, aslr: xr.DataArray, meta: pd.DataFrame,
             "latitude": float(sub["latitude"].values[j]),
             "longitude": float(sub["longitude"].values[j]),
             threshold_col: float(sub["threshold_value_m"].values[j]) * 1000.0,
-            "total_attributable_mm_1950_2024": aslr_by_year[2024] - aslr_by_year[1950],
-            "total_attributable_mm_1970_2024": aslr_by_year[2024] - aslr_by_year[1970],
-            "total_observed_mm_1950_2024": float(sub["observed_trend_mm_1950_2024"].values[j]),
-            "total_observed_mm_1970_2024": float(sub["observed_trend_mm_1970_2024"].values[j]),
+            "reference_year": ref_i if ref_i is not None else np.nan,
+            "total_observed_mm": float(sub["total_observed_mm"].values[j]),
+            "total_attributable_mm": total_attr,
             "quantile": 0.5,
             "scenario": "central",
         }
@@ -90,9 +100,11 @@ def build_table(ds: xr.Dataset, aslr: xr.DataArray, meta: pd.DataFrame,
 
         obs = sub["observed_counts"].isel(station=j).sel(time=exc_years).values
         att = sub["attributable_counts"].isel(station=j).sel(time=exc_years).values
+        start = int(efy) if np.isfinite(efy) else EXC_Y0
         for i, y in enumerate(exc_years):
-            rec[f"observed_exceed_{level}_{y}"] = obs[i]
-            rec[f"attributable_exceed_{level}_{y}"] = att[i]
+            before = y < start        # only report exceedances since the earliest full year (19XX)
+            rec[f"observed_exceed_{level}_{y}"] = np.nan if before else obs[i]
+            rec[f"attributable_exceed_{level}_{y}"] = np.nan if before else att[i]
         rows.append(rec)
     return pd.DataFrame(rows)
 
@@ -102,7 +114,8 @@ About these data - Attributable coastal-flood exceedances at tide gauges (1950-2
 ====================================================================================
 
 WHAT THIS IS
-  For each tide gauge, for every year 1950-2024, two flood-day counts:
+  For each tide gauge, for every year since its earliest full year (19XX) through 2024,
+  two flood-day counts:
     observed_exceed_<LEVEL>_YYYY      - flood days that actually occurred.
     attributable_exceed_<LEVEL>_YYYY  - flood days ATTRIBUTABLE to human-caused
                                         sea-level rise (observed minus counterfactual).
@@ -117,13 +130,14 @@ TWO PRODUCTS
 
 UNITS
   All sea-level quantities are in MILLIMETRES.
-    ASLR_YYYY                     : central attributable SLR, mm relative to 1900 (1950-2026).
-    <LEVEL>_threshold             : flood threshold in mm above the gauge datum.
-    total_attributable_mm_{1950,1970}_2024 : ASLR_2024 - ASLR_{1950,1970}.
-    total_observed_mm_{1950,1970}_2024     : integrated OLS gauge trend on seasonally-guarded
-                                    annual means (month >=15 days, year =12 months; NOAA/PSMSL
-                                    convention), slope x fitted span, >=30 in-window years.
-  Both 1950- and 1970-baseline totals are provided; NaN where the record lacks >=30 valid years.
+    ASLR_YYYY               : central attributable SLR, mm relative to 1900 (1950-2026).
+    <LEVEL>_threshold       : flood threshold in mm above the gauge datum.
+    reference_year          : 19XX = max(earliest seasonally-complete year, 1900) for this gauge.
+    total_attributable_mm   : ASLR_2026 - ASLR_reference_year.
+    total_observed_mm       : full-record OLS gauge trend (seasonally-guarded annual means,
+                              month >=15 days, year =12 months; NOAA/PSMSL) x (2026 - reference_year).
+  Both totals share the [reference_year, 2026] window so they are directly comparable. A gauge is
+  eligible only if it has >=19 complete years in 1993-2020 (one 18.6-yr lunar nodal cycle).
 
 FIXED FIELDS
   quantile = 0.5 ; scenario = 'central' (MID-scenario median attributable rise;
