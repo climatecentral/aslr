@@ -19,8 +19,8 @@ Output:
     one row per shippable gauge:
       v3_index, filename, site_name, country, is_us, deliverable ('US_NWS_minor'|'nonUS_2sigma'),
       threshold_type, threshold_value_m, closure_years_1993_2020, v4_end_year
-    nb17 iterates this manifest, loading each gauge's GESLA-4 record and counting
-    observed + counterfactual exceedances above threshold_value_m over 1950-2025.
+    nb17 iterates this manifest, loading each gauge's GESLA-4.1 record and counting
+    observed + counterfactual exceedances above threshold_value_m over 1950-2026.
 """
 from __future__ import annotations
 

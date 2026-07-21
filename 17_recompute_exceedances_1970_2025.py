@@ -3,11 +3,12 @@
 17_recompute_exceedances_1970_2025.py
 
 Core deliverable computation: annual OBSERVED and COUNTERFACTUAL exceedance-day
-counts for every shippable gauge (nb16 manifest), 1950-2025, central estimate only.
+counts for every shippable gauge (nb16 manifest), 1950-2026, central estimate only.
+(GESLA-4.1 records reach ~2026-05; 2025 is complete, 2026 partial.)
 
 Method (identical observed-data handling to published nb11 / run_11STND):
-  - Load the gauge's GESLA-4 record (skiprows=41, whitespace-delimited).
-  - Slice 1950-2025; mask values <= -99 to NaN (GESLA null = -99.9999).
+  - Load the gauge's GESLA-4.1 record (skiprows=41, whitespace-delimited).
+  - Slice 1950-2026; mask via GESLA use_flag == 1 (authoritative; not a numeric null test).
   - Daily maxima; OBSERVED count = #days/yr with daily-max > threshold.
   - COUNTERFACTUAL = observed sea level minus central ASLR (nb15, mm->m), year-aligned;
     count #days/yr with counterfactual daily-max > (same) threshold.
@@ -20,7 +21,7 @@ Thresholds:
                    Set TWO_SIGMA_FROM_V4=False to instead reuse the frozen v3 pickle value.
 
 Output:
-  analysis_data/exceedances_1950_2025_central.nc
+  analysis_data/exceedances_1950_2026_central.nc
     observed_counts(station, time), counterfactual_counts(station, time),
     attributable_counts(station, time), valid_days(station, time),
     threshold_value_m(station), earliest_full_year(station), reference_year(station),
@@ -38,9 +39,9 @@ import xarray as xr
 REPO = Path(__file__).resolve().parent
 ANALYSIS = REPO / "analysis_data"
 G4_DIR = REPO / "gesla4" / "input_data" / "GESLA4"
-OUT = ANALYSIS / "exceedances_1950_2025_central.nc"
+OUT = ANALYSIS / "exceedances_1950_2026_central.nc"
 
-YEAR0, YEAR1 = 1950, 2025      # exceedance-count computation window
+YEAR0, YEAR1 = 1950, 2026      # exceedance-count computation window (GESLA-4.1 reaches ~2026-05)
 ASLR_END = 2026                # ASLR series end (model-extrapolated); trend/totals run through here
 ASLR_FLOOR = 1900              # ASLR series start; reference year cannot precede it (clamp)
 MONTH_MIN_DAYS = 15            # NOAA/PSMSL: a monthly mean needs >= 15 valid days

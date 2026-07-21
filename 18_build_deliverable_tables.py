@@ -7,8 +7,8 @@ exceedance counts (nb17) + central ASLR (nb15/19), in the column schema fixed on
 Notion (TASK-889).
 
 Two products (central estimate only; quantile=0.5, scenario='central'):
-  U.S.    : NWS-minor high-tide-flooding days -> deliverable_US_NWS_flood_days_1950_2024.csv
-  non-U.S.: 2-sigma extreme-water-level days  -> deliverable_nonUS_2sigma_days_1950_2024.csv
+  U.S.    : NWS-minor high-tide-flooding days -> deliverable_US_NWS_flood_days_1950_2025.csv
+  non-U.S.: 2-sigma extreme-water-level days  -> deliverable_nonUS_2sigma_days_1950_2025.csv
             (retained for posterity / international extension)
 
 Per-station window (approved closure, D. Rizza): each station has a reference_year =
@@ -23,7 +23,7 @@ Units: ALL sea-level quantities in millimetres.
   - total_observed_mm     : full-record OLS slope x (2026 - reference_year) (mm, nb17)
 
 Exceedance columns (integer flood-day counts, per year, reported since each station's earliest
-full year through 2024; earlier years NaN):
+full year through 2025; earlier years NaN):
   observed_exceed_<LEVEL>_[YYYY]     : days/yr the daily-max level exceeds the threshold
   attributable_exceed_<LEVEL>_[YYYY] : observed - counterfactual (counterfactual not shipped)
 where <LEVEL> = MINOR (US) or 2SIGMA (non-US).
@@ -39,12 +39,13 @@ import xarray as xr
 REPO = Path(__file__).resolve().parent
 ANALYSIS = REPO / "analysis_data"
 OUTDIR = ANALYSIS / "deliverables"
-SRC = ANALYSIS / "exceedances_1950_2025_central.nc"
+SRC = ANALYSIS / "exceedances_1950_2026_central.nc"
 ASLR = ANALYSIS / "total_aslr_central_all.nc"
 META = ANALYSIS / "filtered_stns_meta.csv"
 
 ASLR_Y0, ASLR_Y1 = 1950, 2026   # shipped ASLR_[YYYY] range
-EXC_Y0, EXC_Y1 = 1950, 2024     # shipped exceedance range (2025 partial in GESLA-4; kept in nb17 nc only)
+EXC_Y0, EXC_Y1 = 1950, 2025     # shipped exceedance range: complete through 2025 on GESLA-4.1
+                                # (2026 partial, ~through May; kept in nb17 nc only)
 
 
 def parse_site_id(filename: str, site_code: str) -> str:
@@ -110,11 +111,11 @@ def build_table(ds: xr.Dataset, aslr: xr.DataArray, meta: pd.DataFrame,
 
 
 ABOUT = """\
-About these data - Attributable coastal-flood exceedances at tide gauges (1950-2024)
+About these data - Attributable coastal-flood exceedances at tide gauges (1950-2025)
 ====================================================================================
 
 WHAT THIS IS
-  For each tide gauge, for every year since its earliest full year (19XX) through 2024,
+  For each tide gauge, for every year since its earliest full year (19XX) through 2025,
   two flood-day counts:
     observed_exceed_<LEVEL>_YYYY      - flood days that actually occurred.
     attributable_exceed_<LEVEL>_YYYY  - flood days ATTRIBUTABLE to human-caused
@@ -144,14 +145,14 @@ FIXED FIELDS
   uncertainty NOT propagated here).  ASLR 2019-2026 uses a linear extension fit 2000-2018.
 
 SOURCES
-  Observations : GESLA-4 tide-gauge database.
+  Observations : GESLA-4.1 tide-gauge database (July 2026 release; records to ~2026-05).
   Attribution  : Gilford et al. 2026 (Science Advances) attributable SLR budget.
 
 CAVEATS
   - Central estimate only; no uncertainty bounds.
   - Thresholds held fixed in time.
   - Coverage varies by gauge: early years are NaN where the record does not yet exist;
-    2025 is withheld (partial in GESLA-4) but retained in the internal nb17 netCDF.
+    2026 is withheld (partial, ~through May on GESLA-4.1) but retained in the internal nb17 netCDF.
   - attributable can be slightly negative where local ASLR is negative (land uplift).
 """
 
@@ -168,8 +169,8 @@ def main() -> int:
     non = build_table(ds, aslr, meta, deliv == "nonUS_2sigma", "2SIGMA",
                       "twosigma_threshold").sort_values("station")
 
-    us_path = OUTDIR / "deliverable_US_NWS_flood_days_1950_2024.csv"
-    non_path = OUTDIR / "deliverable_nonUS_2sigma_days_1950_2024.csv"
+    us_path = OUTDIR / "deliverable_US_NWS_flood_days_1950_2025.csv"
+    non_path = OUTDIR / "deliverable_nonUS_2sigma_days_1950_2025.csv"
     us.to_csv(us_path, index=False)
     non.to_csv(non_path, index=False)
     (OUTDIR / "ABOUT_deliverables.txt").write_text(ABOUT)
