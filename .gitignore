@@ -2,6 +2,9 @@
 .ipynb_checkpoints/
 __pycache__/
 
+# Agent handoff state
+.ai/
+
 # ignore data and log files
 /input_data/*
 /analysis_data/*
