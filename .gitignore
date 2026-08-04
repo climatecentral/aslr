@@ -2,6 +2,9 @@
 .ipynb_checkpoints/
 __pycache__/
 
+# ignore agent working files and review reports
+.ai/
+
 # ignore data and log files
 /input_data/*
 /analysis_data/*
