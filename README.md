@@ -20,7 +20,7 @@ If you use any part of this work, please cite this repository, Gilford et al. (2
 > Gilford, D. M., Lin, Y., Dahl, K., Pershing, A., Kopp, R. E., & Strauss, B. (2026). Human-caused sea level rise drives 21st-century worldwide water level extremes. _Science Advances_, _12_, eadz3595. https://doi.org/10.1126/sciadv.adz3595
 
 The latest software release is available at:
-[![DOI](https://zenodo.org/badge/1100148354.svg)](https://zenodo.org/badge/latestdoi/1100148354)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18010948-blue)](https://doi.org/10.5281/zenodo.18010948)
 
 ## Data Availability
 
@@ -113,17 +113,19 @@ Additional packages for visualization and validation include [matplotlib.pyplot]
 
 ### Study CRediT (Contributor Roles Taxonomy)
 _Daniel M. Gilford (DMG), Yucheng Lin (YL), Kristina Dahl (KD), Andrew Pershing (AP), Robert E. Kopp (REK), Benjamin Strauss (BS)_
-* Conceptualization: BS, REK, DMG
-* Data Curation: DMG, YL
-* Formal Analysis: DMG, YL
-* Methodology: DMG, REK, YL, KD, BS
-* Investigation: DMG, YL, KD
-* Visualization: DMG, YL
-* Funding acquisition: BS, REK, AP
-* Project administration: BS, AP, REK
+* Conceptualization: BS, DMG, KD, REK, YL
+* Methodology: AP, BS, DMG, KD, REK, YL
 * Software: DMG, YL
-* Supervision: BS, REK, KD, AP
-* Writing – original draft: DMG, YL, KD
+* Validation: DMG, YL
+* Formal analysis: DMG, YL
+* Investigation: DMG, YL
+* Data curation: DMG, YL
+* Writing – original draft: DMG
+* Writing – review and editing: AP, BS, DMG, KD, REK, YL
+* Visualization: DMG, YL
+* Supervision: AP, BS, KD
+* Project administration: BS, KD
+* Funding acquisition: AP, BS, REK
 
 ## License
 
