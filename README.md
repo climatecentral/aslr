@@ -4,11 +4,11 @@
 <img src="figures/Fig_1A_eg.png" alt="" width="720" height="480">
 </p>
 
-This repository is the Python code base for "Human-caused sea level rise drives 21st-century worldwide water level extremes" by Gilford et al. (forthcoming in 2026), currently under review at *[Science Advances](https://www.science.org/journal/sciadv)*.
+This repository is the Python code base for "Human-caused sea level rise drives 21st-century worldwide water level extremes" by Gilford et al. (2026), published in *[Science Advances](https://www.science.org/doi/10.1126/sciadv.adz3595)*.
 
 Project abstract:
 
-> The rate and impacts of sea level rise vary considerably around the world, but the contribution of human-caused climate change to increases in local and regional flood risks has not yet been systematically explored. Because such information is critical to local decision making, legal proceedings, and loss and damage determinations, we quantify human-caused climate change's contributions to sea level rise at worldwide locations using budget-based and semi-empirical model methods. Results show human-caused sea level rise is quantifiable at 97% of 586 tide gauge sites, and is responsible for 58% (44-65%) of the observed daily extreme water level exceedances over 2000–2018. On average, human-caused sea level rise has caused a near-tripling in the number of days with attributable exceedances since the 1970s.
+> The rate and impacts of sea level rise vary considerably around the world, but the contribution of human-caused climate change to increases in local and regional flood risks has not yet been systematically explored. Because such information is critical to local decision making, legal proceedings, and loss and damage determinations, we quantify human-caused climate change’s contributions to sea level rise at worldwide locations using budget-based and semiempirical model methods. Results show that human-caused sea level rise is quantifiable at 97% of 519 tide gauge sites and is responsible for 58% (44 to 65%) of the observed daily extreme water level exceedances over 2000–2018. On average, human-caused sea level rise has caused a near-tripling in the number of days with attributable exceedances since the 1970s.
 
 
 If you have any questions, comments, or feedback on this work or code, please [contact Daniel Gilford](mailto:dgilford@climatecentral.org) or open an [Issue](https://github.com/climatecentral/aslr/issues) in the repository.
@@ -17,7 +17,7 @@ If you have any questions, comments, or feedback on this work or code, please [c
 
 If you use any part of this work, please cite this repository, Gilford et al. (2026), and include a link.
 
-> Gilford, D. M., Lin, Y., Dahl, K., Pershing, A., Kopp, R. E., & Strauss, B. Human-caused sea level rise drives 21st-century worldwide water level extremes. _Science Advances_, under review (_submitted 2025_).
+> Gilford, D. M., Lin, Y., Dahl, K., Pershing, A., Kopp, R. E., & Strauss, B. (2026). Human-caused sea level rise drives 21st-century worldwide water level extremes. _Science Advances_, _12_, eadz3595. https://doi.org/10.1126/sciadv.adz3595
 
 The latest software release is available at:
 [![DOI](https://zenodo.org/badge/1100148354.svg)](https://zenodo.org/badge/latestdoi/1100148354)

@@ -4,7 +4,7 @@ type: software
 title: "cc-aslr"
 version: "v1.0"
 date-released: "2025-12-21"
-doi: "10.5281/zenodo.15446540"
+doi: "10.5281/zenodo.18010949"
 license: "MIT"
 
 repository-code: "https://github.com/climatecentral/aslr"
@@ -33,15 +33,18 @@ authors:
 
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.18010949"
+    value: "10.5281/zenodo.15446540"
     description: "Zenodo data archive DOI (associated dataset)"
 
 preferred-citation:
-  type: software
-  title: "cc-aslr"
-  doi: "10.5281/zenodo.15446540"
-  version: "v1.0"
-  year: 2025
+  type: article
+  title: "Human-caused sea level rise drives 21st-century worldwide water level extremes"
+  journal: "Science Advances"
+  doi: "10.1126/sciadv.adz3595"
+  volume: 12
+  number: "eadz3595"
+  year: 2026
+  month: 6
   authors:
     - family-names: "Gilford"
       given-names: "Daniel M."
@@ -56,3 +59,25 @@ preferred-citation:
       given-names: "Robert E."
     - family-names: "Strauss"
       given-names: "Benjamin"
+
+references:
+  - type: software
+    title: "cc-aslr"
+    doi: "10.5281/zenodo.18010949"
+    version: "v1.0"
+    year: 2025
+    repository-code: "https://github.com/climatecentral/aslr"
+    authors:
+      - family-names: "Gilford"
+        given-names: "Daniel M."
+        orcid: "https://orcid.org/0000-0003-2422-0887"
+      - family-names: "Lin"
+        given-names: "Yucheng"
+      - family-names: "Dahl"
+        given-names: "Kristina"
+      - family-names: "Pershing"
+        given-names: "Andrew"
+      - family-names: "Kopp"
+        given-names: "Robert E."
+      - family-names: "Strauss"
+        given-names: "Benjamin"
