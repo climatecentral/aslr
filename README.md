@@ -58,7 +58,7 @@ Analysis output data files are available at [![DOI](https://img.shields.io/badge
 * [tqdm](https://tqdm.github.io/)
 * [xarray](https://docs.xarray.dev/en/stable/)
 
-Additional packages for visualization and validation include [matplotlib.pyplot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.html), [cartopy](https://scitools.org.uk/cartopy/docs/latest/), [statsmodels](https://www.statsmodels.org/stable/index.html), and [seaborn](https://seaborn.pydata.org/).
+The notebooks also import the `gesla` reader module (`GeslaDataset/gesla.py`), which ships with the GESLA version 3 download (see [Data Availability](#data-availability)) rather than as an installable package.
 
 ## File Descriptions
 
@@ -78,7 +78,8 @@ Additional packages for visualization and validation include [matplotlib.pyplot]
 * **[09_SEmodel_apply_spatial_fingerprint.ipynb](./09_SEmodel_apply_spatial_fingerprint.ipynb)** — Applies spatial fingerprints from the SE model to station data to attribute the pattern of local changes
 * **[10_define_ewl_thresholds.ipynb](./10_define_ewl_thresholds.ipynb)** — Defines extreme water level (EWL) thresholds used to identify extreme events in the study
 * **[11_calculate_ewl_exceedances.ipynb](./11_calculate_ewl_exceedances.ipynb)** — Calculates exceedances of EWL thresholds at stations
-* **[12_plot_study_results.ipynb](./12_plot_study_results.ipynb)** — Produces the study’s figures and summary visualizations for results and publication
+* **[12_aggregate_exceedances.ipynb](./12_aggregate_exceedances.ipynb)** — Computes attributable differences between exceedance counts with and without ASLR at budget-closed stations, and aggregates them into decadal bins
+* **[13_plot_study_results.ipynb](./13_plot_study_results.ipynb)** — Produces the study’s figures and summary visualizations for results and publication
 
 ### Function Modules
 
@@ -91,17 +92,17 @@ Additional packages for visualization and validation include [matplotlib.pyplot]
 - **Fig. 1[A](figures/Fig_1A.pdf)+[B](figures/Fig_1B.pdf).** Worldwide maps showing (A) central-scenario budget-based attributable sea level rise since 1900 and (B) the fraction of total budgeted rise that is attributable at each gridded/tide-gauge location.
 - **Fig. 2[A](figures/Fig_2A.pdf)+[B](figures/Fig_2B.pdf)+[C](figures/Fig_2C.pdf)+[D](figures/Fig_2D.pdf)+[E](figures/Fig_2E.pdf).** Global maps showing the percentage contribution of each component (thermosteric, mountain glaciers, Greenland, Antarctic ice sheets, and regional steric residual) to total budget-based attributable sea level rise since 1900.
 - **Fig. 3[A](figures/Fig_3A.pdf)+[B](figures/Fig_3B.pdf)+[C](figures/Fig_3C.pdf)+[D](figures/Fig_3D.pdf).** Bar charts aggregating extreme water-level exceedances across tide gauges by year/decade, splitting counts and percentages into attributable versus non-attributable exceedances under budget-based and semi-empirical counterfactuals.
-- **Fig. 4[A](figures/Fig_3A.pdf)+[B](figures/Fig_3B.pdf)+[C](figures/Fig_3C.pdf).** Maps summarizing where human-caused sea level rise added EWL exceedance days in 2000–2018, what share of observed exceedances was attributable, and how attributable exceedances increased relative to 1970–1989.
+- **Fig. 4[A](figures/Fig_4A.pdf)+[B](figures/Fig_4B.pdf)+[C](figures/Fig_4C.pdf).** Maps summarizing where human-caused sea level rise added EWL exceedance days in 2000–2018, what share of observed exceedances was attributable, and how attributable exceedances increased relative to 1970–1989.
 
 #### Supplementary Figures:
 - **Fig. [S1](figures/Fig_S1.pdf).** Time series of global mean temperature anomalies showing the observed/reconstructed forcings and the Stable and CMIP6 natural-forcing counterfactuals used to drive semi-empirical sea-level simulations.
 - **Fig. [S2](figures/Fig_S2.pdf).** Semi-empirical model outputs of historical and counterfactual global mean sea level rise and their differences, quantifying attributable sea level rise distributions for Stable and CMIP6 scenarios.
 - **Fig. S3[A](figures/Fig_S3A.pdf)+[B](figures/Fig_S3B.pdf).** Global time series comparing budget-based and semi-empirical global mean sea level and ASLR across scenarios and show the component breakdown for the high budget-based ASLR case.
-- **Fig. S4[A](figures/Fig_S4A.pdf)+[B](figures/Fig_S4B.pdf)+[C](figures/Fig_S4C.pdf)+[D](figures/Fig_S4D.pdf)+[E](figures/Fig_S4E.pdf)+[E](figures/Fig_S4F.pdf).** At Charleston, SC, panels combine local ASLR components and totals with observed and attributable EWL exceedances (annual and decadal) under budget-based and semi-empirical counterfactuals.
-- **Fig. S5[A](figures/Fig_S5A.pdf)+[B](figures/Fig_S5B.pdf)+[C](figures/Fig_S5C.pdf)+[D](figures/Fig_S5D.pdf)+[E](figures/Fig_S5E.pdf)+[E](figures/Fig_S5F.pdf).** As in Fig. S4, but for Cape Town
-- **Fig. S6[A](figures/Fig_S6A.pdf)+[B](figures/Fig_S6B.pdf)+[C](figures/Fig_S6C.pdf)+[D](figures/Fig_S6D.pdf)+[E](figures/Fig_S6E.pdf)+[E](figures/Fig_S6F.pdf).** As in Fig. S4, but for Taranaki, New Zealand
-- **Fig. S7[A](figures/Fig_S7A.pdf)+[B](figures/Fig_S7B.pdf)+[C](figures/Fig_S7C.pdf)+[D](figures/Fig_S7D.pdf)+[E](figures/Fig_S7E.pdf)+[E](figures/Fig_S7F.pdf).** As in Fig. S4, but for Hong Kong
-- **Fig. S8[A](figures/Fig_S8A.pdf)+[B](figures/Fig_S8B.pdf)+[C](figures/Fig_S8C.pdf)+[D](figures/Fig_S8D.pdf)+[E](figures/Fig_S8E.pdf)+[E](figures/Fig_S8F.pdf).** As in Fig. S4, but for Sitka, Alaska
+- **Fig. S4[A](figures/Fig_S4A.pdf)+[B](figures/Fig_S4B.pdf)+[C](figures/Fig_S4C.pdf)+[D](figures/Fig_S4D.pdf)+[E](figures/Fig_S4E.pdf)+[F](figures/Fig_S4F.pdf).** At Charleston, SC, panels combine local ASLR components and totals with observed and attributable EWL exceedances (annual and decadal) under budget-based and semi-empirical counterfactuals.
+- **Fig. S5[A](figures/Fig_S5A.pdf)+[B](figures/Fig_S5B.pdf)+[C](figures/Fig_S5C.pdf)+[D](figures/Fig_S5D.pdf)+[E](figures/Fig_S5E.pdf)+[F](figures/Fig_S5F.pdf).** As in Fig. S4, but for Cape Town
+- **Fig. S6[A](figures/Fig_S6A.pdf)+[B](figures/Fig_S6B.pdf)+[C](figures/Fig_S6C.pdf)+[D](figures/Fig_S6D.pdf)+[E](figures/Fig_S6E.pdf)+[F](figures/Fig_S6F.pdf).** As in Fig. S4, but for Taranaki, New Zealand
+- **Fig. S7[A](figures/Fig_S7A.pdf)+[B](figures/Fig_S7B.pdf)+[C](figures/Fig_S7C.pdf)+[D](figures/Fig_S7D.pdf)+[E](figures/Fig_S7E.pdf)+[F](figures/Fig_S7F.pdf).** As in Fig. S4, but for Hong Kong
+- **Fig. S8[A](figures/Fig_S8A.pdf)+[B](figures/Fig_S8B.pdf)+[C](figures/Fig_S8C.pdf)+[D](figures/Fig_S8D.pdf)+[E](figures/Fig_S8E.pdf)+[F](figures/Fig_S8F.pdf).** As in Fig. S4, but for Sitka, Alaska
 - **Fig. [S9](figures/Fig_S9.pdf).** Probability density functions across GESLA stations comparing observed sea-level trends with budget trends and budget trends corrected for vertical land motion, over the satellite era.
 - **Fig. [S10](figures/Fig_S10.pdf).** Thermosteric attributable sea level rise since 1900 from low/central/high budget counterfactuals compared against the Liu et al. 2024 thermosteric attribution estimate.
 - **Fig. [S11](figures/Fig_S11.pdf).** A global map showing the total change in the regional steric (ocean residual) sea-level term over 1957–2018.
