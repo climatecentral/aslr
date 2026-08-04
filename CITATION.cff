@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "cc-aslr"
-version: "v1.0"
-date-released: "2025-12-21"
-doi: "10.5281/zenodo.18010949"
+version: "v1.0.1"
+date-released: "2025-12-22"
+doi: "10.5281/zenodo.18020031"
 license: "MIT"
 
 repository-code: "https://github.com/climatecentral/aslr"
@@ -34,7 +34,10 @@ authors:
 identifiers:
   - type: doi
     value: "10.5281/zenodo.15446540"
-    description: "Zenodo data archive DOI (associated dataset)"
+    description: "Zenodo archive of the data and code supporting the study (cited in the article)"
+  - type: doi
+    value: "10.5281/zenodo.18010948"
+    description: "Zenodo concept DOI for cc-aslr, resolving to the latest software release"
 
 preferred-citation:
   type: article
@@ -63,8 +66,8 @@ preferred-citation:
 references:
   - type: software
     title: "cc-aslr"
-    doi: "10.5281/zenodo.18010949"
-    version: "v1.0"
+    doi: "10.5281/zenodo.18020031"
+    version: "v1.0.1"
     year: 2025
     repository-code: "https://github.com/climatecentral/aslr"
     authors:
