@@ -136,6 +136,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 Funding from the Bezos Earth Fund, NSF Grant ICER-1663807, and NASA Grant 80NSSC17K0698.
 
+## AI Transparency
+
+Code and documentation updates made after release v1.0.1 (2025-12-22) were developed with assistance from [Claude Code](https://claude.com/claude-code). The analysis supporting the published article corresponds to v1.0.1 and earlier, and was written without AI coding assistance. All AI-assisted changes were reviewed by the authors, who remain responsible for the contents of this repository.
+
 
 
 
